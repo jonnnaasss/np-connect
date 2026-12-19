@@ -1,0 +1,524 @@
+<!doctype html>
+<html lang="en-SG">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NP Connect (student project)</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Student project prototype for a BCOM2 proposal. Not an official NP service.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Onest:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#1B1736; --white:#fff; --butter:#FFD23F; --tomato:#FF6A4D; --cobalt:#2B46F0;
+  --mint:#93E6BF; --pink:#FFB0D8; --mist:#EEF0FF; --line:#C9CCE6; --soft:#565270; --bad:#B3171F;
+  --display:"Dela Gothic One","Arial Black",Impact,sans-serif; --body:"Onest","Segoe UI",Arial,sans-serif;
+  --bg:var(--butter); --fg:var(--ink);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:400 17px/1.5 var(--body);min-height:100vh;min-height:100dvh;transition:background-color .35s}
+h1,h2,h3{font-family:var(--display);font-weight:400;line-height:1.08;margin:0;text-wrap:balance;overflow-wrap:break-word}
+h1:focus{outline:none}
+p{margin:0}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--cobalt);outline-offset:3px}
+.on-dark :focus-visible,.on-dark:focus-visible{outline-color:var(--butter)}
+svg{display:block}
+.wrap{width:100%;max-width:1080px;margin:0 auto;padding:0 20px}
+.bar{display:flex;justify-content:space-between;align-items:center;padding-block:18px}
+.logo{font-family:var(--display);font-size:20px;background:none;border:0;padding:4px 0;color:inherit;text-decoration:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:12px 28px;border:2px solid var(--ink);border-radius:14px;background:var(--ink);color:#fff;font-weight:700;font-size:18px;transition:transform .15s,background-color .15s}
+.btn:hover{background:#352F5E}
+.btn:active{transform:translateY(2px)}
+.btn.line{background:transparent;color:inherit;border-color:currentColor}
+.btn.line:hover{background:rgba(27,23,54,.09)}
+.btn.small{min-height:44px;padding:8px 18px;font-size:16px}
+.btn.wide{width:100%}
+.link{background:none;border:0;padding:10px 0;font-weight:600;text-decoration:underline;text-underline-offset:4px;color:inherit}
+.note{font-size:15px;color:var(--soft)}
+
+.hero{display:grid;gap:28px;padding-block:20px 48px}
+.hero h1{font-size:clamp(30px,9vw,62px)}
+.hero h1 span{display:block}
+.hook{font-weight:700;font-size:20px;line-height:1.35}
+.hero p{max-width:34em}
+.hero .copy{display:grid;gap:18px;align-content:center;justify-items:start}
+.twins{width:100%;max-width:440px;margin:0 auto;overflow:visible}
+.twins .l,.twins .r{transition:transform .9s cubic-bezier(.5,1.5,.5,1)}
+.twins.apart .l{transform:translateX(-22px) rotate(-5deg);transform-origin:30% 60%}
+.twins.apart .r{transform:translateX(22px) rotate(5deg);transform-origin:70% 60%}
+.how{background:var(--white);padding:48px 0 56px}
+.how h2{font-size:clamp(26px,5vw,38px);margin-bottom:28px}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:26px}
+.steps li{display:grid;grid-template-columns:62px 1fr;gap:4px 14px}
+.steps b{font-family:var(--display);font-weight:400;font-size:34px;line-height:1;grid-row:span 2;color:var(--cobalt)}
+.steps h3{font-size:19px}
+.foot{background:var(--ink);color:#DDDAF2;padding:24px 0;font-size:14px}
+
+.sheet{background:var(--white);border-radius:24px;padding:28px 22px;max-width:640px;margin:8px auto 48px}
+.sheet h1{font-size:clamp(28px,6.6vw,40px);margin-bottom:12px}
+.proto{background:var(--mist);border-radius:12px;padding:12px 14px;margin-top:16px;font-size:15px}
+.form{display:grid;gap:18px;margin-top:24px}
+.row{display:grid;gap:18px}
+.field{display:grid;gap:6px;align-content:start}
+.field label,.lab{font-weight:600;font-size:16px}
+.field input,.field select{width:100%;min-height:50px;padding:10px 14px;border:2px solid var(--line);border-radius:12px;background:#fff}
+.field input:hover,.field select:hover{border-color:#8F93BD}
+.field [aria-invalid=true]{border-color:var(--bad)}
+.err{color:var(--bad);font-size:15px;font-weight:600}
+.err:empty{display:none}
+.hint{font-size:14px;color:var(--soft)}
+.check{display:grid;grid-template-columns:26px 1fr;gap:12px;font-size:16px;cursor:pointer}
+.check input{width:24px;height:24px;margin:1px 0 0;accent-color:var(--cobalt)}
+.or{border-top:2px solid var(--mist);margin-top:24px;padding-top:20px;display:grid;gap:10px;justify-items:start}
+
+.quiz{max-width:720px;margin:0 auto;padding-bottom:40px;min-height:calc(100dvh - 76px);display:flex;flex-direction:column}
+.prog{height:10px;border-radius:5px;background:rgba(27,23,54,.18);overflow:hidden}
+.prog i{display:block;height:100%;background:var(--ink);transition:width .3s}
+.qtop{display:flex;justify-content:space-between;align-items:center;margin:8px 0 20px;font-weight:600}
+.quiz h1{font-size:clamp(28px,6.4vw,44px);margin-bottom:8px}
+.opts{display:grid;gap:12px;margin:24px 0}
+.opt{min-height:64px;padding:14px 18px;text-align:left;border:2px solid var(--ink);border-radius:16px;background:var(--white);color:var(--ink);font-weight:600;font-size:18px;line-height:1.3;transition:transform .12s,background-color .12s}
+.opt:hover{transform:translateY(-2px)}
+.opt[aria-pressed=true]{background:var(--ink);color:#fff}
+.opts.chips{grid-template-columns:repeat(2,minmax(0,1fr))}
+.opts.chips .opt{font-size:16px;padding:12px 14px;min-height:58px}
+.slide{background:var(--white);border-radius:20px;padding:30px 22px;margin:24px 0}
+.slide input{width:100%;height:36px;accent-color:var(--cobalt)}
+.ends{display:flex;justify-content:space-between;gap:20px;font-weight:600;margin-top:8px}
+.ends span:last-child{text-align:right}
+.say{font-family:var(--display);font-size:22px;text-align:center;margin-bottom:18px}
+
+.match{min-height:100dvh;display:grid;place-content:center;gap:34px;text-align:center;padding:24px}
+.match .twins{width:min(78vw,420px)}
+.match h1{font-size:clamp(30px,8vw,56px)}
+.match .twins.apart .l{transform:translateX(-70px) rotate(-12deg)}
+.match .twins.apart .r{transform:translateX(70px) rotate(12deg)}
+
+.wrapd{min-height:100dvh;max-width:540px;margin:0 auto;padding:18px 24px 26px;display:flex;flex-direction:column}
+.segs{display:flex;gap:6px}
+.segs i{flex:1;height:5px;border-radius:3px;background:currentColor;opacity:.28}
+.segs i.on{opacity:1}
+.card{flex:1;display:flex;flex-direction:column;justify-content:center;gap:18px;padding:26px 0;animation:rise .45s both}
+.card .pre{font-size:20px;font-weight:600}
+.card h1{font-size:clamp(42px,12vw,68px)}
+.card ol{list-style:none;padding:0;margin:0;display:grid;gap:12px;font-family:var(--display);font-size:clamp(30px,9vw,48px);line-height:1.06}
+.card ol li:nth-child(2){font-size:.8em}
+.card ol li:nth-child(3){font-size:.64em}
+.card .big{font-family:var(--display);font-size:clamp(88px,26vw,150px);line-height:.95}
+.meter{height:26px;border-radius:13px;background:rgba(255,255,255,.28);position:relative}
+.meter i{position:absolute;top:-7px;width:40px;height:40px;border-radius:50%;background:var(--butter);margin-left:-20px}
+.wnav{display:flex;gap:12px}
+.wnav .btn{flex:1}
+.on-dark .btn{background:#fff;color:var(--ink);border-color:#fff}
+.on-dark .btn:hover{background:#E4E6FA}
+.on-dark .btn.line{background:transparent;color:#fff}
+body .sheet .btn,body .sheet .btn:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
+body .sheet .btn.line{background:transparent;color:var(--ink)}
+body .sheet .btn.line:hover{background:var(--mist)}
+body .sheet :focus-visible{outline-color:var(--cobalt)}
+.share{background:var(--butter);color:var(--ink);border-radius:26px;padding:26px 24px;display:grid;gap:14px}
+.share h1{font-size:clamp(32px,9vw,46px)}
+.share dl{margin:0;display:grid;gap:10px;border-top:2px solid var(--ink);padding-top:14px}
+.share dt{font-size:14px}
+.share dd{margin:0;font-weight:700;font-size:18px;line-height:1.3}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}}
+
+.app{padding-bottom:110px}
+.tabs{position:fixed;left:0;right:0;bottom:0;background:var(--ink);display:grid;grid-template-columns:repeat(4,1fr);padding:8px 8px calc(8px + env(safe-area-inset-bottom));z-index:5}
+.tabs a{color:#fff;text-decoration:none;text-align:center;font-weight:600;font-size:14px;padding:12px 2px;border-radius:10px}
+.tabs a[aria-current]{background:var(--butter);color:var(--ink)}
+.top{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between;align-items:end;padding:10px 0 26px}
+.top h1{font-size:clamp(30px,7.4vw,50px);margin-bottom:10px}
+.pts{font-family:var(--display);font-size:34px;line-height:1}
+.pts small{font:600 16px var(--body)}
+.panel{background:var(--white);color:var(--ink);border-radius:22px;padding:24px 20px;margin-bottom:20px}
+.panel h2{font-size:22px;margin-bottom:14px}
+.list{list-style:none;margin:0;padding:0}
+.list>li{padding:16px 0;border-top:2px solid var(--mist);display:grid;gap:4px 16px;grid-template-columns:1fr auto;align-items:start}
+.list>li:first-child{border-top:0;padding-top:0}
+.list h3{font-size:18px}
+.list p{font-size:16px;color:var(--soft);grid-column:1/-1}
+.tag{font-weight:700;white-space:nowrap}
+.tag.done{background:var(--mint);border-radius:8px;padding:2px 10px}
+.code{display:flex;gap:10px;flex-wrap:wrap}
+.code input{width:150px;min-height:54px;border:2px solid var(--line);border-radius:12px;padding:8px 14px;font-size:24px;letter-spacing:.22em;font-weight:700;background:#fff}
+.ok{font-weight:700;background:var(--mint);border-radius:12px;padding:10px 14px}
+.ok:empty{display:none}
+.track{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.track div{border-radius:14px;background:var(--mist);padding:14px 12px;font-size:15px;line-height:1.35}
+.track div.got{background:var(--mint)}
+.track b{display:block;font-family:var(--display);font-weight:400;font-size:24px}
+table{width:100%;border-collapse:collapse}
+th{font-size:14px;font-weight:600;text-align:left;color:var(--soft);padding:0 10px 10px}
+td{padding:13px 10px;border-top:2px solid var(--mist);font-weight:600}
+th:last-child,td:last-child{text-align:right;font-variant-numeric:tabular-nums}
+td:first-child{font-family:var(--display);font-weight:400;width:54px}
+tr.me td{background:var(--butter);border-top-color:var(--butter)}
+tr.me td:first-child{border-radius:12px 0 0 12px}
+tr.me td:last-child{border-radius:0 12px 12px 0}
+.scroll{overflow-x:auto}
+.why{display:grid;gap:14px;margin:0}
+.why div{display:grid;grid-template-columns:1fr auto;gap:4px 12px}
+.why dt{font-weight:600}
+.why dd{margin:0;font-weight:700;font-variant-numeric:tabular-nums}
+.why i{grid-column:1/-1;height:12px;border-radius:6px;background:var(--mist);overflow:hidden;display:block}
+.why i::after{content:"";display:block;height:100%;width:var(--w);background:var(--tomato);border-radius:6px}
+.stack{display:grid;gap:12px;justify-items:start}
+.pairname{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px;width:100%}
+.pairname input{flex:1 1 180px;min-width:0;min-height:48px;border:2px solid var(--line);border-radius:12px;padding:8px 14px;background:#fff}
+details{font-size:15px}
+summary{cursor:pointer;font-weight:600;padding:8px 0}
+
+@media (min-width:620px){
+  .row.two{grid-template-columns:1fr 1fr}
+  .sheet{padding:40px}
+  .opts.grid{grid-template-columns:1fr 1fr}
+  .opts.grid .opt{min-height:104px}
+  .opts.chips{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .steps{grid-template-columns:1fr 1fr;gap:34px 40px}
+}
+@media (min-width:860px){
+  .hero{grid-template-columns:1.15fr .85fr;gap:40px;padding-block:44px 80px;align-items:center}
+  .hero h1{font-size:clamp(40px,5vw,54px)}
+  .app{padding-bottom:48px}
+  .tabs{position:static;display:flex;gap:6px;padding:6px;border-radius:14px}
+  .tabs a{padding:9px 18px;font-size:16px}
+  .cols{display:grid;grid-template-columns:1.2fr .8fr;gap:20px;align-items:start}
+  .panel{padding:30px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script>
+"use strict";
+/* NP Connect: student project prototype. Everything is kept in this browser only.
+   The PIN check is for the demo. A live version should use NP's own sign-in. */
+
+const SCHOOLS=["Business & Accountancy","Design & Environment","Engineering","Film & Media Studies","Health Sciences","Humanities & Interdisciplinary Studies","InfoComm Technology","Life Sciences & Chemical Technology"];
+const INTERESTS=["Food hunting","Board games","Video games","Sports and gym","Music","Movies and shows","Art and design","Photography","Travel","Outdoors","Reading","Volunteering"];
+const SLOTS=["Monday afternoon","Tuesday afternoon","Wednesday afternoon","Thursday afternoon","Friday afternoon","Weekday evenings"];
+const TYPES={
+  explorer:{name:"The Explorer",line:"You'd rather get lost somewhere new than sit in the same seat twice.",fill:"#93E6BF"},
+  strategist:{name:"The Strategist",line:"You read the rules first, then you win the game.",fill:"#8FB4FF"},
+  hype:{name:"The Hype Starter",line:"Nothing has started until you walk in and say it has.",fill:"#FF6A4D"},
+  anchor:{name:"The Chill Anchor",line:"You're the calm one everybody ends up sitting next to.",fill:"#C9B6FF"},
+  maker:{name:"The Maker",line:"You think with your hands and leave with something to show for it.",fill:"#FFB0D8"},
+  makan:{name:"The Makan Guide",line:"You know where the good food is and you never let anyone eat alone.",fill:"#FFD23F"}
+};
+const INTEREST_TYPE={"Food hunting":"makan","Board games":"strategist","Video games":"strategist","Sports and gym":"hype","Music":"hype","Movies and shows":"anchor","Art and design":"maker","Photography":"maker","Travel":"explorer","Outdoors":"explorer","Reading":"anchor","Volunteering":"makan"};
+const QUIZ=[
+  {id:"break",q:"You have a 3‑hour break between lessons. What's the move?",kind:"one",opts:[["Hunt for good food off campus","makan"],["Find a quiet corner and chill","anchor"],["Check out somewhere new nearby","explorer"],["Round everyone up for something fun","hype"]]},
+  {id:"interests",q:"Pick your top 3 interests",sub:"Choose them in order, favourite first.",kind:"three"},
+  {id:"chat",q:"Who are you in the group chat?",kind:"one",opts:[["The planner","strategist"],["The hype person","hype"],["The meme maker","maker"],["The silent reader","anchor"]]},
+  {id:"strangers",q:"You're in a room full of strangers. What do you do?",kind:"one",opts:[["Say hi first","hype",100],["Look for something to do with my hands","maker",60],["Find the food table and start from there","makan",50],["Wait for someone to talk to me","anchor",10]]},
+  {id:"crowd",q:"Small group or big crowd?",kind:"slide",ends:["Small group","Big crowd"],say:["Just us two","A small group","Either is fine","The more the merrier","Bring everyone"]},
+  {id:"plan",q:"Plan ahead or last minute?",kind:"slide",ends:["Plan ahead","Last minute"],say:["It's in my calendar","Mostly planned","Either is fine","Mostly winging it","Text me now, I'm there"]},
+  {id:"weekend",q:"What does your ideal weekend look like?",kind:"one",opts:[["A hike, a ride or a new neighbourhood","explorer"],["Making or building something","maker"],["A long lunch with friends","makan"],["A proper game night","strategist"]]},
+  {id:"challenge",q:"Which phone-free challenge would you pick first?",kind:"one",opts:[["Treasure hunt","explorer"],["Team cook-off","makan"],["Board game battle","strategist"],["Art jam","maker"]]},
+  {id:"want",q:"What do you want in a Twin?",kind:"one",opts:[["Someone with the same energy"],["Someone who gets me out more"],["A study buddy"],["A makan kaki"]]},
+  {id:"free",q:"When are you usually free?",sub:"Choose every slot that works. Your Twin will share at least one.",kind:"any"}
+];
+const ACTS=[
+  {id:"hunt",name:"Treasure hunt",pts:50,code:"2051",text:"Solve campus clues together using a paper map."},
+  {id:"board",name:"Board game battle",pts:40,code:"4040",text:"Play as a team against other pairs."},
+  {id:"cook",name:"Team cook-off",pts:60,code:"6160",text:"One recipe, two people and no looking it up."},
+  {id:"art",name:"Art jam",pts:40,code:"3340",text:"Paint each other's portrait, however it turns out."}
+];
+const REWARDS=[[50,"NP Connect merchandise"],[100,"A gift card draw entry"],[150,"A second draw entry"]];
+const PAIRS=[["Kopi and Toast",170],["Left and Right Slipper",150],["Salt and Vinegar",140],["Two Left Feet",110],["Bus 74 Regulars",100],["Ctrl and Alt",90],["Milo Dinosaurs",60],["The Early Birds",50]];
+
+/* Sample students, generated the same way every time */
+function rng(s){return()=>{s=(s*1664525+1013904223)>>>0;return s/4294967296}}
+const SAMPLE=(()=>{
+  const full=["Rachel","Wei Jie","Nurul","Arjun","Chloe","Haziq","Mei","Priya","Darren","Sofia","Ethan","Aisyah","Kai","Megan","Ravi","Yi Ling","Irfan","Natalie","Zachary","Divya","Amelia","Hafiz","Jia Hui","Marcus","Siti","Lucas","Kavya","Ben","Elyse","Danish","Xin Yi","Nathan","Farah","Joel","Tricia","Adam","Hui Min","Ryan","Anjali","Caleb","Nadia","Glenn","Alicia","Faris","Joanne","Imran","Shu Wen","Dylan"];
+  const r=rng(20261219),pick=a=>a[Math.floor(r()*a.length)];
+  return full.map((name,i)=>{
+    const a={};
+    QUIZ.forEach(q=>{
+      if(q.kind==="one")a[q.id]=Math.floor(r()*q.opts.length);
+      if(q.kind==="slide")a[q.id]=Math.floor(r()*5)*25;
+    });
+    const pool=INTERESTS.slice();a.interests=[0,1,2].map(()=>pool.splice(Math.floor(r()*pool.length),1)[0]);
+    a.free=[...new Set([SLOTS[Math.floor(i/3)%6],pick(SLOTS),pick(SLOTS)])];
+    return{id:"s"+i,name,year:String(i%3+1),school:pick(SCHOOLS),cls:"Sample "+(i%8+1),a,type:typeOf(a),tele:"@sample_"+name.toLowerCase().replace(/ /g,"")};
+  });
+})();
+
+function typeOf(a){
+  const s={explorer:0,strategist:0,hype:0,anchor:0,maker:0,makan:0};
+  ["break","chat","strangers","weekend","challenge"].forEach(id=>{const q=QUIZ.find(x=>x.id===id);s[q.opts[a[id]][1]]+=2});
+  a.interests.forEach((n,i)=>s[INTEREST_TYPE[n]]+=1.5-i*.4);
+  if(a.crowd>=75)s.hype+=1;if(a.crowd<=25)s.anchor+=1;
+  if(a.plan<=25)s.strategist+=1;if(a.plan>=75)s.explorer+=1;
+  return Object.keys(s).sort((x,y)=>s[y]-s[x])[0];
+}
+const outgoing=a=>QUIZ[3].opts[a.strangers][2];
+function score(a,b){
+  const shared=a.interests.filter(x=>b.interests.includes(x)),slots=a.free.filter(x=>b.free.includes(x));
+  const gap=(Math.abs(outgoing(a)-outgoing(b))+Math.abs(a.crowd-b.crowd)+Math.abs(a.plan-b.plan))/300;
+  const p={interests:Math.round(shared.length/3*40),personality:Math.round((1-gap)*30),style:(a.challenge===b.challenge?10:0)+(a.want===b.want?10:0),time:Math.min(slots.length,2)*5};
+  return{...p,total:p.interests+p.personality+p.style+p.time,shared,slots};
+}
+function findTwin(u){
+  const ok=SAMPLE.filter(s=>s.year===u.year&&s.cls.toLowerCase()!==u.cls.toLowerCase()&&s.a.free.some(x=>u.a.free.includes(x)));
+  return ok.map(s=>({id:s.id,sc:score(u.a,s.a)})).sort((x,y)=>y.sc.total-x.sc.total)[0].id;
+}
+
+/* Storage */
+const KEY="npconnect.v1";let mem={users:{},session:null};
+try{mem=JSON.parse(localStorage.getItem(KEY))||mem}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(mem))}catch(e){}}
+const me=()=>mem.session?mem.users[mem.session]:null;
+function scramble(s){let h=2166136261;for(const c of s)h=Math.imul(h^c.charCodeAt(0),16777619);return(h>>>0).toString(36)}
+const pts=u=>ACTS.filter(x=>u.done.includes(x.id)).reduce((t,x)=>t+x.pts,0);
+const done=u=>!!u.twin;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $=s=>document.querySelector(s),app=$("#app");
+const go=h=>{if(location.hash==="#"+h)render();else location.hash=h};
+
+/* Drawings */
+const eyes=(x,y,g=26)=>`<circle cx="${x}" cy="${y}" r="5.5" fill="#1B1736"/><circle cx="${x+g}" cy="${y}" r="5.5" fill="#1B1736"/><path d="M${x+g/2-8} ${y+14}q8 8 16 0" fill="none" stroke="#1B1736" stroke-width="4" stroke-linecap="round"/>`;
+const twins=(apart,a="#FF6A4D",b="#2B46F0")=>`<svg class="twins ${apart?"apart":""}" viewBox="0 0 320 190" role="img" aria-label="Two shapes that fit together">
+<g class="l"><path d="M40 15h120v48a32 32 0 0 1 0 64v48H40a26 26 0 0 1-26-26V41a26 26 0 0 1 26-26z" fill="${a}"/>${eyes(66,84)}</g>
+<g class="r"><path d="M160 15h120a26 26 0 0 1 26 26v108a26 26 0 0 1-26 26H160v-48a32 32 0 0 0 0-64z" fill="${b}"/><g>${eyes(226,84).replace(/#1B1736/g,b==="#2B46F0"?"#fff":"#1B1736")}</g></g></svg>`;
+const SHAPES={
+  explorer:'<path d="M80 6l20 44 50 10-34 36 6 50-42-22-42 22 6-50L10 60l50-10z"/>',
+  strategist:'<path d="M46 12h68l34 34v68l-34 34H46l-34-34V46z"/>',
+  hype:'<path d="M80 4l17 25 28-11 2 30 29 8-16 25 16 25-29 8-2 30-28-11-17 25-17-25-28 11-2-30-29-8 16-25L4 56l29-8 2-30 28 11z"/>',
+  anchor:'<path d="M14 148V80a66 66 0 0 1 132 0v68z"/>',
+  maker:'<path d="M80 12a34 34 0 0 1 34 34 34 34 0 0 1 0 68 34 34 0 0 1-68 0 34 34 0 0 1 0-68 34 34 0 0 1 34-34z"/>',
+  makan:'<path d="M8 46h144a72 72 0 0 1-46 72l6 28H48l6-28A72 72 0 0 1 8 46z"/>'
+};
+const face=(t,size=150,fill)=>`<svg width="${size}" height="${size}" viewBox="0 0 160 160" aria-hidden="true"><g fill="${fill||TYPES[t].fill}">${SHAPES[t]}</g>${eyes(67,74)}</svg>`;
+
+/* Pages */
+function bg(c,dark){document.body.style.setProperty("--bg",c);document.body.style.setProperty("--fg",dark?"#fff":"#1B1736");document.body.classList.toggle("on-dark",!!dark)}
+const bar=(right="")=>`<header class="wrap bar"><a class="logo" href="#/">NP Connect</a>${right}</header>`;
+
+const pages={
+"/"(){
+  bg("var(--butter)");const u=me();
+  app.innerHTML=bar(u?`<a class="link" href="#/challenges">My challenges</a>`:`<a class="link" href="#/signin">Sign in</a>`)+`
+  <section class="wrap hero"><div class="copy">
+    <h1 tabindex="-1"><span>Meet Your Twin.</span><span>Make Memories.</span><span>Go Offline.</span></h1>
+    <p class="hook">What if your next campus bestie is someone you've never met?</p>
+    <p>NP Connect matches you with a fellow NP student who shares your interests and personality. Together, you'll participate in fun, device-free PCM activities, complete challenges and build meaningful friendships beyond the screen.</p>
+    <button class="btn" data-go="${u?(done(u)?"/twin":"/quiz"):"/register"}">Find My Twin →</button>
+    <p>⏱️ Takes only 2 to 3 minutes. Free for NP students.</p>
+  </div>${twins(true)}</section>
+  <section class="how"><div class="wrap"><h2>How does it work?</h2><ol class="steps">
+    <li><b>01</b><h3>🧩 Discover Yourself</h3><p>Take a short personality and interest quiz.</p></li>
+    <li><b>02</b><h3>👯 Meet Your Twin</h3><p>Get matched with someone who shares your interests and availability.</p></li>
+    <li><b>03</b><h3>🎯 Take On Challenges</h3><p>Attend device-free PCM activities together and earn points as a pair.</p></li>
+    <li><b>04</b><h3>🏆 Climb the Leaderboard</h3><p>Accumulate points throughout the term and stand a chance to win exclusive rewards.</p></li>
+  </ol></div></section>
+  <footer class="foot"><div class="wrap">Student project prototype for a BCOM2 proposal. This is not an official NP service. Anything you type stays in this browser.</div></footer>`;
+  setTimeout(()=>$(".twins")?.classList.remove("apart"),700);
+},
+"/signin"(){
+  bg("var(--cobalt)",true);
+  app.innerHTML=bar()+`<div class="wrap"><section class="sheet" style="color:var(--ink);max-width:500px">
+    <h1 tabindex="-1">Welcome back</h1><p>Sign in to check your points, your Twin and the leaderboard.</p><p class="proto">Student project prototype, not an official NP service. Nothing you type is sent anywhere. It stays in this browser.</p>
+    <form class="form" id="signin" novalidate>
+      ${field("email","NP student email","email",'autocomplete="email" inputmode="email"')}
+      ${field("pin","6-digit PIN","password",'inputmode="numeric" maxlength="6" autocomplete="off"')}
+      <p class="err" id="e-form" role="alert"></p>
+      <button class="btn wide">Sign in</button>
+    </form>
+    <div class="or"><p><b>First time here?</b></p><button class="btn line small" data-go="/register">Create your profile</button>
+    <p style="margin-top:8px"><b>Just showing someone the site?</b></p><button class="btn line small" data-act="sample">Use the sample account</button>
+    <details><summary>Forgot your PIN?</summary><p>This prototype can't send emails, so a PIN can't be reset. You can erase the accounts saved in this browser and register again.</p><button class="link" data-act="wipe">Erase all accounts here</button></details></div>
+  </section></div>`;
+},
+"/register"(){
+  bg("var(--mint)");
+  app.innerHTML=bar(`<a class="link" href="#/signin">Sign in</a>`)+`<div class="wrap"><section class="sheet">
+    <h1 tabindex="-1">Let's get to know you! 👋</h1><p>Before we find your Twin, tell us a little about yourself.</p><p class="proto">Student project prototype, not an official NP service. Nothing you type is sent anywhere. It stays in this browser.</p>
+    <form class="form" id="register" novalidate>
+      ${field("name","Full name","text",'autocomplete="name"')}
+      ${field("email","NP student email","email",'autocomplete="email" inputmode="email"',"Ends in @connect.np.edu.sg")}
+      <div class="row two">${select("school","School",SCHOOLS)}${field("course","Diploma course","text")}</div>
+      <div class="row two">${select("year","Academic year",["1","2","3"],"Year ")}${field("cls","Class","text",'autocapitalize="characters"')}</div>
+      <div class="row two">${field("tele","Telegram @","text",'autocapitalize="none"')}${field("ig","Instagram handle","text",'autocapitalize="none"')}</div>
+      <p class="hint" style="margin-top:-8px">Give at least one. Your Twin only sees it after you both say hi.</p>
+      ${field("pin","Create a 6-digit PIN","password",'inputmode="numeric" maxlength="6" autocomplete="off"',"You'll use it to sign in and check your points. Don't reuse a PIN from your bank or phone.")}
+      <div class="field"><label class="check"><input type="checkbox" id="f-ok"><span>I understand that participation is voluntary and agree to my information being used for matching and programme coordination.</span></label><p class="err" id="e-ok"></p></div>
+      <button class="btn wide">Start the quiz</button>
+    </form></section></div>`;
+},
+"/quiz"(){
+  const u=me(),i=Math.min(u.step||0,QUIZ.length-1),q=QUIZ[i],v=u.a[q.id];
+  bg(["var(--butter)","var(--pink)","var(--mint)","#8FB4FF","var(--tomato)"][i%5]);
+  let body="";
+  if(q.kind==="one")body=`<div class="opts grid">${q.opts.map((o,n)=>`<button class="opt" data-one="${n}" aria-pressed="${v===n}">${o[0]}</button>`).join("")}</div>`;
+  if(q.kind==="three"||q.kind==="any"){const list=q.kind==="three"?INTERESTS:SLOTS,sel=v||[];
+    body=`<div class="opts chips">${list.map(o=>`<button class="opt" data-many="${o}" aria-pressed="${sel.includes(o)}">${q.kind==="three"&&sel.includes(o)?sel.indexOf(o)+1+". ":""}${o}</button>`).join("")}</div>`}
+  if(q.kind==="slide"){const n=v??50;body=`<div class="slide"><p class="say" id="say">${q.say[n/25]}</p><input type="range" min="0" max="100" step="25" value="${n}" id="slider" aria-label="${q.q}" aria-valuetext="${q.say[n/25]}"><div class="ends"><span>${q.ends[0]}</span><span>${q.ends[1]}</span></div></div>`}
+  app.innerHTML=bar()+`<div class="wrap"><section class="quiz">
+    <div class="prog" role="progressbar" aria-label="Quiz progress" aria-valuemin="0" aria-valuemax="10" aria-valuenow="${i+1}"><i style="width:${(i+1)*10}%"></i></div>
+    <div class="qtop">${i?`<button class="link" data-act="back">Back</button>`:"<span></span>"}<span>${i+1} of ${QUIZ.length}</span></div>
+    <h1 tabindex="-1">${q.q}</h1>${q.sub?`<p>${q.sub}</p>`:""}${body}
+    ${q.kind==="one"?"":`<p class="err" id="e-q" role="alert" style="margin-bottom:12px;color:var(--ink)"></p><button class="btn" data-act="next">${i===9?"Find my Twin":"Next"}</button>`}
+  </section></div>`;
+},
+"/match"(){
+  bg("var(--pink)");
+  app.innerHTML=`<section class="match">${twins(true)}<h1 tabindex="-1" id="mt" aria-live="polite">Finding your Twin</h1></section>`;
+  const t1=setTimeout(()=>{$(".twins")?.classList.remove("apart");if($("#mt"))$("#mt").textContent="It's a match!"},1900);
+  const t2=setTimeout(()=>{if(location.hash==="#/match")go("/wrapped")},3500);
+  leave=()=>{clearTimeout(t1);clearTimeout(t2)};
+},
+"/wrapped"(){card=0;showCard()},
+"/twin"(){
+  bg("var(--pink)");const u=me(),t=SAMPLE.find(s=>s.id===u.twin),s=score(u.a,t.a);
+  const rows=[["Interests",s.interests,40],["Personality",s.personality,30],["How you like to hang out",s.style,20],["Shared free time",s.time,10]];
+  shell("/twin",`<div class="top"><div><h1 tabindex="-1">You and ${t.name}</h1><p>${t.name} is ${TYPES[t.type].name}, a Year ${t.year} student from another class. (Sample student for this prototype.)</p></div><p class="pts">${s.total}% <small>match</small></p></div>
+  <div class="cols"><div>
+    <section class="panel"><h2>Why you two</h2><dl class="why">${rows.map(r=>`<div><dt>${r[0]}</dt><dd>${r[1]} of ${r[2]}</dd><i style="--w:${r[1]/r[2]*100}%"></i></div>`).join("")}</dl>
+    <p style="margin-top:18px">${s.shared.length?`You both like ${listing(s.shared).toLowerCase()}.`:"You like different things, so you'll have plenty to show each other."} You're both free on ${listing(s.slots).replace("Weekday","weekday")}.</p></section>
+  </div><div>
+    <section class="panel stack">${face(t.type,120)}
+      ${u.hi?`<h2 style="margin:0">${t.name} said hi back</h2><p>Telegram: <b>${t.tele}</b></p><p>Not sure what to say? Ask ${t.name} where to get the best food near campus, then go there together.</p>`
+      :`<h2 style="margin:0">Break the ice</h2><p>Your contact details are only shared once you both say hi.</p><button class="btn" data-act="hi">Say hi to ${t.name}</button>`}
+    </section>
+    <section class="panel"><h2>Your pair name</h2><p class="note">This is what everyone sees on the leaderboard, so your real names stay private.</p>
+      <form class="pairname" id="pair"><input id="pairname" maxlength="24" aria-label="Pair name" value="${esc(u.pair)}"><button class="btn small">Save</button></form><p class="ok" id="pairok" role="status" style="margin-top:12px"></p></section>
+  </div></div>`);
+},
+"/challenges"(){
+  bg("var(--mint)");const u=me(),p=pts(u),t=SAMPLE.find(s=>s.id===u.twin);
+  const next=REWARDS.find(r=>r[0]>p);
+  shell("/challenges",`<div class="top"><div><h1 tabindex="-1">Term 1 challenges</h1><p>${next?`You and ${t.name} need ${next[0]-p} more points for the next reward.`:`You and ${t.name} have unlocked every reward this term.`}</p></div><p class="pts">${p} <small>points</small></p></div>
+  <div class="cols"><div>
+    <section class="panel"><h2>Activities</h2><ul class="list">${ACTS.map(a=>`<li><h3>${a.name}</h3><span class="tag ${u.done.includes(a.id)?"done":""}">${u.done.includes(a.id)?"Done, ":""}${a.pts} points</span><p>${a.text}</p></li>`).join("")}</ul></section>
+    <section class="panel"><h2>Rewards</h2><div class="track">${REWARDS.map(r=>`<div class="${p>=r[0]?"got":""}"><b>${r[0]}</b>${r[1]}${p>=r[0]?" (unlocked)":""}</div>`).join("")}</div></section>
+  </div><div>
+    <section class="panel"><h2>Add your points</h2><p style="margin-bottom:14px">Your facilitator gives you a code at the end of each activity.</p>
+      <form id="code" novalidate><label class="lab" for="codein">4-digit code</label><div class="code" style="margin-top:6px"><input id="codein" inputmode="numeric" maxlength="4" autocomplete="off"><button class="btn">Add</button></div><p class="err" id="e-code" role="alert" style="margin-top:8px"></p><p class="ok" id="codeok" role="status" style="margin-top:12px">${esc(flash)}</p></form>
+      <details style="margin-top:10px"><summary>Codes for this demo</summary><p>${ACTS.map(a=>a.name+": "+a.code).join("<br>")}</p></details></section>
+    <section class="panel"><h2>Phone Hotel</h2><p>Both of you put your phones on silent and check them in when you arrive. They stay on a rack everyone can see, each in its own numbered slot. You collect them when the activity ends.</p><p style="margin-top:12px">You only earn points if both phones are checked in. If you need yours for a medical or family reason, tell the facilitator. You can keep it and still earn your points.</p></section>
+  </div></div>`);flash="";
+},
+"/leaderboard"(){
+  bg("#8FB4FF");const u=me(),p=pts(u);
+  const all=[...PAIRS.map(x=>({n:x[0],p:x[1]})),{n:u.pair,p,me:1}].sort((a,b)=>b.p-a.p||(b.me||0)-(a.me||0));
+  const rank=x=>all.findIndex(y=>y.p===x.p)+1,mine=all.find(x=>x.me),above=all.filter(x=>x.p>p).pop();
+  shell("/leaderboard",`<div class="top"><div><h1 tabindex="-1">Leaderboard</h1><p>${above?`You're ${above.p-p} points behind ${esc(above.n)}.`:"You're at the top. Enjoy the view."} Scores reset every term.</p></div><p class="pts">#${rank(mine)} <small>of ${all.length}</small></p></div>
+  <section class="panel scroll"><table><thead><tr><th>Rank</th><th>Pair</th><th>Points</th></tr></thead><tbody>${all.map(x=>`<tr class="${x.me?"me":""}"><td>${rank(x)}</td><td>${esc(x.n)}${x.me?" (you)":""}</td><td>${x.p}</td></tr>`).join("")}</tbody></table></section>
+  <p class="note" style="color:var(--ink)">The other pairs are sample data for this prototype.</p>`);
+}};
+
+const listing=a=>a.length<2?a[0]||"":a.slice(0,-1).join(", ")+" and "+a[a.length-1];
+function field(id,label,type,attr="",hint=""){return`<div class="field"><label for="f-${id}">${label}</label><input id="f-${id}" name="${id}" type="${type}" ${attr} aria-describedby="e-${id}${hint?" h-"+id:""}">${hint?`<p class="hint" id="h-${id}">${hint}</p>`:""}<p class="err" id="e-${id}"></p></div>`}
+function select(id,label,opts,pre=""){return`<div class="field"><label for="f-${id}">${label}</label><select id="f-${id}" name="${id}" aria-describedby="e-${id}"><option value="">Choose one</option>${opts.map(o=>`<option value="${esc(o)}">${pre}${esc(o)}</option>`).join("")}</select><p class="err" id="e-${id}"></p></div>`}
+function shell(cur,html){
+  const t=[["/challenges","Challenges"],["/leaderboard","Leaderboard"],["/twin","My Twin"],["/wrapped","Wrapped"]];
+  app.innerHTML=bar(`<button class="link" data-act="signout">Sign out</button>`)+`<div class="wrap app"><nav class="tabs on-dark" aria-label="Main">${t.map(x=>`<a href="#${x[0]}" ${x[0]===cur?'aria-current="page"':""}>${x[1]}</a>`).join("")}</nav><div style="height:14px"></div>${html}
+  <details><summary>My details</summary><p>Signed in as ${esc(me().name)}, ${esc(me().email)}.</p><button class="link" data-act="remove">Leave NP Connect and delete my details</button></details></div>`;
+}
+
+let card=0,flash="",leave=null;
+function showCard(){
+  const u=me(),t=u.type,a=u.a,same=SAMPLE.filter(s=>s.type===t).length,pc=Math.max(1,Math.round(same/SAMPLE.length*100));
+  const energy=Math.round((outgoing(a)+a.crowd)/2),el=energy>=70?["Main character energy","You get your energy from people, so big rooms don't scare you."]:energy>=40?["Best of both","You can work a room, then happily disappear for a while."]:["Small circle, big love","You'd pick one good conversation over a packed room."];
+  const twin=SAMPLE.find(s=>s.id===u.twin);
+  const C=[
+    ["var(--cobalt)",1,`<p class="pre">${esc(u.name.split(" ")[0])}, your top 3</p><h1 tabindex="-1" style="position:absolute;left:-9999px">Your top interests</h1><ol>${a.interests.map(x=>`<li>${x}</li>`).join("")}</ol>`],
+    ["#7A2BD6",1,`<p class="pre">Your social energy</p><h1 tabindex="-1">${el[0]}</h1><div class="meter"><i style="left:${8+energy*.84}%"></i></div><div class="ends"><span>Small group</span><span>Big crowd</span></div><p>${el[1]}</p>`],
+    [TYPES[t].fill,0,`${face(t,170,"#fff")}<p class="pre">You are</p><h1 tabindex="-1">${TYPES[t].name}</h1><p style="font-size:19px">${TYPES[t].line}</p>`],
+    ["var(--ink)",1,`<p class="pre">How rare is ${TYPES[t].name}?</p><h1 tabindex="-1" class="big">${pc}%</h1><p style="font-size:19px">of the ${SAMPLE.length} sample students in this prototype share your type.</p>`],
+    ["var(--cobalt)",1,`<div class="share"><p style="font-weight:700">My NP Connect Wrapped</p>${face(t,120,"#fff")}<h1 tabindex="-1">${TYPES[t].name}</h1><dl><div><dt>Top interests</dt><dd>${listing(a.interests)}</dd></div><div><dt>Social energy</dt><dd>${el[0]}</dd></div><div><dt>My Twin</dt><dd>${TYPES[twin.type].name}</dd></div></dl></div><p>Screenshot this for your story, then put your phone away.</p>`]
+  ];
+  const c=C[card];bg(c[0],c[1]);
+  app.innerHTML=`<section class="wrapd"><div class="segs" aria-hidden="true">${C.map((_,i)=>`<i class="${i<=card?"on":""}"></i>`).join("")}</div><div class="card">${c[2]}</div><div class="wnav">${card?`<button class="btn line" data-card="-1">Back</button>`:""}<button class="btn" data-card="1">${card===4?"Meet my Twin":"Next"}</button></div></section>`;
+  focusTop();
+}
+function focusTop(){scrollTo(0,0);app.querySelector("h1")?.focus({preventScroll:true})}
+function render(){
+  if(leave){leave();leave=null}
+  let r=location.hash.slice(1)||"/";const u=me();
+  if(!pages[r])r="/";
+  if(["/quiz","/match","/wrapped","/twin","/challenges","/leaderboard"].includes(r)){
+    if(!u)return go("/signin");
+    if(r!=="/quiz"&&!done(u))return go("/quiz");
+  }
+  if(u&&r==="/quiz"&&done(u))return go("/twin");
+  if(u&&(r==="/signin"||r==="/register"))return go(done(u)?"/challenges":"/quiz");
+  pages[r]();focusTop();
+}
+function setErr(id,msg){const e=$("#e-"+id),f=$("#f-"+id);if(e)e.textContent=msg||"";if(f)msg?f.setAttribute("aria-invalid","true"):f.removeAttribute("aria-invalid")}
+function finish(u){u.type=typeOf(u.a);u.twin=findTwin(u);save()}
+function nextQ(){const u=me();u.step=(u.step||0)+1;if(u.step>=QUIZ.length){u.step=QUIZ.length-1;finish(u);go("/match")}else{save();render()}}
+const blank=o=>({a:{},step:0,done:[],pair:"You two",hi:false,...o});
+
+document.addEventListener("click",e=>{
+  const b=e.target.closest("button");if(!b)return;const d=b.dataset,u=me();
+  if(d.go)return go(d.go);
+  if(d.one!==undefined){const q=QUIZ[u.step||0];u.a[q.id]=+d.one;document.querySelectorAll(".opt").forEach(o=>o.setAttribute("aria-pressed",o===b));const at=u.step||0;setTimeout(()=>{if(location.hash==="#/quiz"&&me()===u&&(u.step||0)===at)nextQ()},260);return}
+  if(d.many){const q=QUIZ[u.step],s=u.a[q.id]||(u.a[q.id]=[]),i=s.indexOf(d.many);
+    if(i>=0)s.splice(i,1);else if(q.kind==="three"&&s.length===3){$("#e-q").textContent="That's 3 already. Tap one to take it out first.";return}else s.push(d.many);
+    save();$("#e-q").textContent="";
+    document.querySelectorAll("[data-many]").forEach(o=>{const n=s.indexOf(o.dataset.many);o.setAttribute("aria-pressed",n>=0);o.textContent=(q.kind==="three"&&n>=0?n+1+". ":"")+o.dataset.many});return}
+  if(d.card){card+=+d.card;if(card>4)return go("/twin");return showCard()}
+  switch(d.act){
+    case"back":u.step--;save();return render();
+    case"next":{const q=QUIZ[u.step];
+      if(q.kind==="slide")u.a[q.id]=+$("#slider").value;
+      if(q.kind==="three"&&(u.a[q.id]||[]).length<3)return void($("#e-q").textContent="Pick 3 interests to continue.");
+      if(q.kind==="any"&&!(u.a[q.id]||[]).length)return void($("#e-q").textContent="Pick at least one slot so we can match your free time.");
+      return nextQ()}
+    case"hi":u.hi=true;save();return render();
+    case"signout":mem.session=null;save();return go("/");
+    case"remove":if(confirm("Delete your details, Twin and points from this browser?")){delete mem.users[mem.session];mem.session=null;save();go("/")}return;
+    case"wipe":if(confirm("Erase every NP Connect account saved in this browser?")){mem={users:{},session:null};save();render()}return;
+    case"sample":{const id="sample.student@connect.np.edu.sg";
+      if(!mem.users[id]){const s=blank({name:"Sample Student",email:id,school:SCHOOLS[0],course:"Business Studies",year:"2",cls:"Demo",tele:"@sample",ig:"",pin:"",step:9,pair:"Roti and Prata",done:["hunt","board"],
+        a:{break:0,interests:["Food hunting","Board games","Travel"],chat:1,strangers:2,crowd:50,plan:75,weekend:2,challenge:1,want:3,free:["Wednesday afternoon","Friday afternoon"]}});mem.users[id]=s;finish(s)}
+      mem.session=id;save();return go("/challenges")}
+  }
+});
+document.addEventListener("input",e=>{
+  const t=e.target;
+  if(t.id==="slider"){const q=QUIZ[me().step];$("#say").textContent=q.say[t.value/25];t.setAttribute("aria-valuetext",q.say[t.value/25])}
+  if(t.id==="codein")$("#e-code").textContent="";
+  if(t.id?.startsWith("f-")){setErr(t.id.slice(2),"");if(t.id==="f-ig")setErr("tele","");if($("#e-form"))$("#e-form").textContent=""}
+});
+document.addEventListener("submit",e=>{
+  e.preventDefault();const id=e.target.id,val=k=>($("#f-"+k)?.value||"").trim();
+  const mail=val("email").toLowerCase(),mailBad=!/^[^\s@]+@connect\.np\.edu\.sg$/.test(mail);
+  if(id==="register"){
+    const er={name:!val("name")&&"Enter your full name.",email:mailBad?"Enter your NP email, ending in @connect.np.edu.sg.":mem.users[mail]&&"This email already has a profile. Sign in instead.",
+      school:!val("school")&&"Choose your school.",course:!val("course")&&"Enter your diploma course.",year:!val("year")&&"Choose your year.",cls:!val("cls")&&"Enter your class, for example TB02.",
+      tele:!val("tele")&&!val("ig")&&"Enter your Telegram or Instagram.",pin:!/^\d{6}$/.test(val("pin"))&&"Use exactly 6 digits.",ok:!$("#f-ok").checked&&"Tick the box to join. It's your choice."};
+    let first;for(const k in er){setErr(k,er[k]);if(er[k]&&!first)first=k}
+    if(first)return $("#f-"+first).focus();
+    const at=s=>s?"@"+s.replace(/^@+/,""):"";
+    mem.users[mail]=blank({name:val("name"),email:mail,school:val("school"),course:val("course"),year:val("year"),cls:val("cls"),tele:at(val("tele")),ig:at(val("ig")),pin:scramble(mail+val("pin"))});
+    mem.session=mail;save();return go("/quiz");
+  }
+  if(id==="signin"){
+    if(mailBad){setErr("email","Enter your NP email, ending in @connect.np.edu.sg.");return $("#f-email").focus()}
+    const u=mem.users[mail];
+    if(!u||!u.pin||u.pin!==scramble(mail+val("pin"))){$("#e-form").textContent="That email and PIN don't match a profile in this browser.";return $("#f-pin").focus()}
+    mem.session=mail;save();return go(done(u)?"/challenges":"/quiz");
+  }
+  if(id==="pair"){const u=me(),n=$("#pairname").value.trim();u.pair=n||"You two";$("#pairname").value=u.pair;save();$("#pairok").textContent="Saved. You're now "+u.pair+" on the leaderboard.";return}
+  if(id==="code"){
+    const u=me(),c=$("#codein").value.trim(),a=ACTS.find(x=>x.code===c);
+    if(!a){$("#e-code").textContent="That code isn't right. Check it with your facilitator.";return $("#codein").focus()}
+    if(u.done.includes(a.id)){$("#e-code").textContent="You've already added the points for "+a.name.toLowerCase()+".";return}
+    u.done.push(a.id);save();flash=a.pts+" points added for the "+a.name.toLowerCase()+".";render();
+  }
+});
+document.addEventListener("keydown",e=>{if(location.hash==="#/wrapped"){if(e.key==="ArrowRight")$('[data-card="1"]')?.click();if(e.key==="ArrowLeft")$('[data-card="-1"]')?.click()}});
+addEventListener("hashchange",render);
+render();
+</script>
+</body>
+</html>
