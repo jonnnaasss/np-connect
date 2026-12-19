@@ -98,21 +98,6 @@ svg{display:block}
 .match .twins.apart .l{transform:translateX(-70px) rotate(-12deg)}
 .match .twins.apart .r{transform:translateX(70px) rotate(12deg)}
 
-.wrapd{min-height:100dvh;max-width:540px;margin:0 auto;padding:18px 24px 26px;display:flex;flex-direction:column}
-.segs{display:flex;gap:6px}
-.segs i{flex:1;height:5px;border-radius:3px;background:currentColor;opacity:.28}
-.segs i.on{opacity:1}
-.card{flex:1;display:flex;flex-direction:column;justify-content:center;gap:18px;padding:26px 0;animation:rise .45s both}
-.card .pre{font-size:20px;font-weight:600}
-.card h1{font-size:clamp(42px,12vw,68px)}
-.card ol{list-style:none;padding:0;margin:0;display:grid;gap:12px;font-family:var(--display);font-size:clamp(30px,9vw,48px);line-height:1.06}
-.card ol li:nth-child(2){font-size:.8em}
-.card ol li:nth-child(3){font-size:.64em}
-.card .big{font-family:var(--display);font-size:clamp(88px,26vw,150px);line-height:.95}
-.meter{height:26px;border-radius:13px;background:rgba(255,255,255,.28);position:relative}
-.meter i{position:absolute;top:-7px;width:40px;height:40px;border-radius:50%;background:var(--butter);margin-left:-20px}
-.wnav{display:flex;gap:12px}
-.wnav .btn{flex:1}
 .on-dark .btn{background:#fff;color:var(--ink);border-color:#fff}
 .on-dark .btn:hover{background:#E4E6FA}
 .on-dark .btn.line{background:transparent;color:#fff}
@@ -120,15 +105,8 @@ body .sheet .btn,body .sheet .btn:hover{background:var(--ink);color:#fff;border-
 body .sheet .btn.line{background:transparent;color:var(--ink)}
 body .sheet .btn.line:hover{background:var(--mist)}
 body .sheet :focus-visible{outline-color:var(--cobalt)}
-.share{background:var(--butter);color:var(--ink);border-radius:26px;padding:26px 24px;display:grid;gap:14px}
-.share h1{font-size:clamp(32px,9vw,46px)}
-.share dl{margin:0;display:grid;gap:10px;border-top:2px solid var(--ink);padding-top:14px}
-.share dt{font-size:14px}
-.share dd{margin:0;font-weight:700;font-size:18px;line-height:1.3}
-@keyframes rise{from{opacity:0;transform:translateY(18px)}}
-
 .app{padding-bottom:110px}
-.tabs{position:fixed;left:0;right:0;bottom:0;background:var(--ink);display:grid;grid-template-columns:repeat(4,1fr);padding:8px 8px calc(8px + env(safe-area-inset-bottom));z-index:5}
+.tabs{position:fixed;left:0;right:0;bottom:0;background:var(--ink);display:grid;grid-template-columns:repeat(3,1fr);padding:8px 8px calc(8px + env(safe-area-inset-bottom));z-index:5}
 .tabs a{color:#fff;text-decoration:none;text-align:center;font-weight:600;font-size:14px;padding:12px 2px;border-radius:10px}
 .tabs a[aria-current]{background:var(--butter);color:var(--ink)}
 .top{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between;align-items:end;padding:10px 0 26px}
@@ -371,10 +349,9 @@ const pages={
   bg("var(--pink)");
   app.innerHTML=`<section class="match">${twins(true)}<h1 tabindex="-1" id="mt" aria-live="polite">Finding your Twin</h1></section>`;
   const t1=setTimeout(()=>{$(".twins")?.classList.remove("apart");if($("#mt"))$("#mt").textContent="It's a match!"},1900);
-  const t2=setTimeout(()=>{if(location.hash==="#/match")go("/wrapped")},3500);
+  const t2=setTimeout(()=>{if(location.hash==="#/match")go("/twin")},3500);
   leave=()=>{clearTimeout(t1);clearTimeout(t2)};
 },
-"/wrapped"(){card=0;showCard()},
 "/twin"(){
   bg("var(--pink)");const u=me(),t=SAMPLE.find(s=>s.id===u.twin),s=score(u.a,t.a);
   const rows=[["Interests",s.interests,40],["Personality",s.personality,30],["How you like to hang out",s.style,20],["Shared free time",s.time,10]];
@@ -387,6 +364,7 @@ const pages={
       ${u.hi?`<h2 style="margin:0">${t.name} said hi back</h2><p>Telegram: <b>${t.tele}</b></p><p>Not sure what to say? Ask ${t.name} where to get the best food near campus, then go there together.</p>`
       :`<h2 style="margin:0">Break the ice</h2><p>Your contact details are only shared once you both say hi.</p><button class="btn" data-act="hi">Say hi to ${t.name}</button>`}
     </section>
+    <section class="panel stack">${face(u.type,96)}<h2 style="margin:0">You're ${TYPES[u.type].name}</h2><p>${TYPES[u.type].line}</p></section>
     <section class="panel"><h2>Your pair name</h2><p class="note">This is what everyone sees on the leaderboard, so your real names stay private.</p>
       <form class="pairname" id="pair"><input id="pairname" maxlength="24" aria-label="Pair name" value="${esc(u.pair)}"><button class="btn small">Save</button></form><p class="ok" id="pairok" role="status" style="margin-top:12px"></p></section>
   </div></div>`);
@@ -397,7 +375,7 @@ const pages={
   shell("/challenges",`<div class="top"><div><h1 tabindex="-1">Term 1 challenges</h1><p>${next?`You and ${t.name} need ${next[0]-p} more points for the next reward.`:`You and ${t.name} have unlocked every reward this term.`}</p></div><p class="pts">${p} <small>points</small></p></div>
   <div class="cols"><div>
     <section class="panel"><h2>Activities</h2><ul class="list">${ACTS.map(a=>`<li><h3>${a.name}</h3><span class="tag ${u.done.includes(a.id)?"done":""}">${u.done.includes(a.id)?"Done, ":""}${a.pts} points</span><p>${a.text}</p></li>`).join("")}</ul></section>
-    <section class="panel"><h2>Rewards</h2><div class="track">${REWARDS.map(r=>`<div class="${p>=r[0]?"got":""}"><b>${r[0]}</b>${r[1]}${p>=r[0]?" (unlocked)":""}</div>`).join("")}</div></section>
+    <section class="panel"><h2>Rewards</h2><p style="margin-bottom:14px">Given out at the end of each term. Points then reset, so every pair gets a fresh start.</p><div class="track">${REWARDS.map(r=>`<div class="${p>=r[0]?"got":""}"><b>${r[0]}</b>${r[1]}${p>=r[0]?" (unlocked)":""}</div>`).join("")}</div></section>
   </div><div>
     <section class="panel"><h2>Add your points</h2><p style="margin-bottom:14px">Your facilitator gives you a code at the end of each activity.</p>
       <form id="code" novalidate><label class="lab" for="codein">4-digit code</label><div class="code" style="margin-top:6px"><input id="codein" inputmode="numeric" maxlength="4" autocomplete="off"><button class="btn">Add</button></div><p class="err" id="e-code" role="alert" style="margin-top:8px"></p><p class="ok" id="codeok" role="status" style="margin-top:12px">${esc(flash)}</p></form>
@@ -418,33 +396,18 @@ const listing=a=>a.length<2?a[0]||"":a.slice(0,-1).join(", ")+" and "+a[a.length
 function field(id,label,type,attr="",hint=""){return`<div class="field"><label for="f-${id}">${label}</label><input id="f-${id}" name="${id}" type="${type}" ${attr} aria-describedby="e-${id}${hint?" h-"+id:""}">${hint?`<p class="hint" id="h-${id}">${hint}</p>`:""}<p class="err" id="e-${id}"></p></div>`}
 function select(id,label,opts,pre=""){return`<div class="field"><label for="f-${id}">${label}</label><select id="f-${id}" name="${id}" aria-describedby="e-${id}"><option value="">Choose one</option>${opts.map(o=>`<option value="${esc(o)}">${pre}${esc(o)}</option>`).join("")}</select><p class="err" id="e-${id}"></p></div>`}
 function shell(cur,html){
-  const t=[["/challenges","Challenges"],["/leaderboard","Leaderboard"],["/twin","My Twin"],["/wrapped","Wrapped"]];
+  const t=[["/challenges","Challenges"],["/leaderboard","Leaderboard"],["/twin","My Twin"]];
   app.innerHTML=bar(`<button class="link" data-act="signout">Sign out</button>`)+`<div class="wrap app"><nav class="tabs on-dark" aria-label="Main">${t.map(x=>`<a href="#${x[0]}" ${x[0]===cur?'aria-current="page"':""}>${x[1]}</a>`).join("")}</nav><div style="height:14px"></div>${html}
   <details><summary>My details</summary><p>Signed in as ${esc(me().name)}, ${esc(me().email)}.</p><button class="link" data-act="remove">Leave NP Connect and delete my details</button></details></div>`;
 }
 
-let card=0,flash="",leave=null;
-function showCard(){
-  const u=me(),t=u.type,a=u.a,same=SAMPLE.filter(s=>s.type===t).length,pc=Math.max(1,Math.round(same/SAMPLE.length*100));
-  const energy=Math.round((outgoing(a)+a.crowd)/2),el=energy>=70?["Main character energy","You get your energy from people, so big rooms don't scare you."]:energy>=40?["Best of both","You can work a room, then happily disappear for a while."]:["Small circle, big love","You'd pick one good conversation over a packed room."];
-  const twin=SAMPLE.find(s=>s.id===u.twin);
-  const C=[
-    ["var(--cobalt)",1,`<p class="pre">${esc(u.name.split(" ")[0])}, your top 3</p><h1 tabindex="-1" style="position:absolute;left:-9999px">Your top interests</h1><ol>${a.interests.map(x=>`<li>${x}</li>`).join("")}</ol>`],
-    ["#7A2BD6",1,`<p class="pre">Your social energy</p><h1 tabindex="-1">${el[0]}</h1><div class="meter"><i style="left:${8+energy*.84}%"></i></div><div class="ends"><span>Small group</span><span>Big crowd</span></div><p>${el[1]}</p>`],
-    [TYPES[t].fill,0,`${face(t,170,"#fff")}<p class="pre">You are</p><h1 tabindex="-1">${TYPES[t].name}</h1><p style="font-size:19px">${TYPES[t].line}</p>`],
-    ["var(--ink)",1,`<p class="pre">How rare is ${TYPES[t].name}?</p><h1 tabindex="-1" class="big">${pc}%</h1><p style="font-size:19px">of the ${SAMPLE.length} sample students in this prototype share your type.</p>`],
-    ["var(--cobalt)",1,`<div class="share"><p style="font-weight:700">My NP Connect Wrapped</p>${face(t,120,"#fff")}<h1 tabindex="-1">${TYPES[t].name}</h1><dl><div><dt>Top interests</dt><dd>${listing(a.interests)}</dd></div><div><dt>Social energy</dt><dd>${el[0]}</dd></div><div><dt>My Twin</dt><dd>${TYPES[twin.type].name}</dd></div></dl></div><p>Screenshot this for your story, then put your phone away.</p>`]
-  ];
-  const c=C[card];bg(c[0],c[1]);
-  app.innerHTML=`<section class="wrapd"><div class="segs" aria-hidden="true">${C.map((_,i)=>`<i class="${i<=card?"on":""}"></i>`).join("")}</div><div class="card">${c[2]}</div><div class="wnav">${card?`<button class="btn line" data-card="-1">Back</button>`:""}<button class="btn" data-card="1">${card===4?"Meet my Twin":"Next"}</button></div></section>`;
-  focusTop();
-}
+let flash="",leave=null;
 function focusTop(){scrollTo(0,0);app.querySelector("h1")?.focus({preventScroll:true})}
 function render(){
   if(leave){leave();leave=null}
   let r=location.hash.slice(1)||"/";const u=me();
   if(!pages[r])r="/";
-  if(["/quiz","/match","/wrapped","/twin","/challenges","/leaderboard"].includes(r)){
+  if(["/quiz","/match","/twin","/challenges","/leaderboard"].includes(r)){
     if(!u)return go("/signin");
     if(r!=="/quiz"&&!done(u))return go("/quiz");
   }
@@ -465,7 +428,6 @@ document.addEventListener("click",e=>{
     if(i>=0)s.splice(i,1);else if(q.kind==="three"&&s.length===3){$("#e-q").textContent="That's 3 already. Tap one to take it out first.";return}else s.push(d.many);
     save();$("#e-q").textContent="";
     document.querySelectorAll("[data-many]").forEach(o=>{const n=s.indexOf(o.dataset.many);o.setAttribute("aria-pressed",n>=0);o.textContent=(q.kind==="three"&&n>=0?n+1+". ":"")+o.dataset.many});return}
-  if(d.card){card+=+d.card;if(card>4)return go("/twin");return showCard()}
   switch(d.act){
     case"back":u.step--;save();return render();
     case"next":{const q=QUIZ[u.step];
@@ -516,7 +478,6 @@ document.addEventListener("submit",e=>{
     u.done.push(a.id);save();flash=a.pts+" points added for the "+a.name.toLowerCase()+".";render();
   }
 });
-document.addEventListener("keydown",e=>{if(location.hash==="#/wrapped"){if(e.key==="ArrowRight")$('[data-card="1"]')?.click();if(e.key==="ArrowLeft")$('[data-card="-1"]')?.click()}});
 addEventListener("hashchange",render);
 render();
 </script>
