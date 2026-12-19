@@ -43,6 +43,7 @@ svg{display:block}
 .hero{display:grid;gap:28px;padding-block:20px 48px}
 .hero h1{font-size:clamp(30px,9vw,62px)}
 .hero h1 span{display:block}
+.hello{font-size:clamp(26px,6.4vw,42px);margin:6px 0 22px}
 .hook{font-weight:700;font-size:20px;line-height:1.35}
 .hero p{max-width:34em}
 .hero .copy{display:grid;gap:18px;align-content:center;justify-items:start}
@@ -59,6 +60,7 @@ svg{display:block}
 .foot{background:var(--ink);color:#DDDAF2;padding:24px 0;font-size:14px}
 
 .sheet{background:var(--white);border-radius:24px;padding:28px 22px;max-width:640px;margin:8px auto 48px}
+.sheet.wide{max-width:860px}
 .sheet h1{font-size:clamp(28px,6.6vw,40px);margin-bottom:12px}
 .proto{background:var(--mist);border-radius:12px;padding:12px 14px;margin-top:16px;font-size:15px}
 .form{display:grid;gap:18px;margin-top:24px}
@@ -106,7 +108,7 @@ body .sheet .btn.line{background:transparent;color:var(--ink)}
 body .sheet .btn.line:hover{background:var(--mist)}
 body .sheet :focus-visible{outline-color:var(--cobalt)}
 .app{padding-bottom:110px}
-.tabs{position:fixed;left:0;right:0;bottom:0;background:var(--ink);display:grid;grid-template-columns:repeat(3,1fr);padding:8px 8px calc(8px + env(safe-area-inset-bottom));z-index:5}
+.tabs{position:fixed;left:0;right:0;bottom:0;background:var(--ink);display:grid;grid-template-columns:repeat(4,1fr);padding:8px 8px calc(8px + env(safe-area-inset-bottom));z-index:5}
 .tabs a{color:#fff;text-decoration:none;text-align:center;font-weight:600;font-size:14px;padding:12px 2px;border-radius:10px}
 .tabs a[aria-current]{background:var(--butter);color:var(--ink)}
 .top{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between;align-items:end;padding:10px 0 26px}
@@ -122,6 +124,61 @@ body .sheet :focus-visible{outline-color:var(--cobalt)}
 .list p{font-size:16px;color:var(--soft);grid-column:1/-1}
 .tag{font-weight:700;white-space:nowrap}
 .tag.done{background:var(--mint);border-radius:8px;padding:2px 10px}
+.chip{display:inline-block;font-size:14px;font-weight:700;border-radius:8px;padding:3px 10px;background:var(--mist)}
+.chip.go{background:#C9F2DC;color:#0B4A2C}
+.chip.now{background:var(--butter)}
+.act-top{display:flex;justify-content:space-between;gap:10px;margin-bottom:14px}
+.act-main{display:grid;grid-template-columns:52px 1fr;gap:4px 14px;align-items:start}
+.act-main h2{margin:0}
+.tile{width:52px;height:52px;border-radius:14px;background:#FFE996;display:grid;place-items:center;grid-row:span 2}
+.meta{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:8px;color:var(--soft);font-size:16px}
+.meta li{display:grid;grid-template-columns:22px 1fr;gap:8px;align-items:start}
+.meta svg{margin-top:2px}
+.state{border-top:2px solid var(--mist);margin-top:18px;padding-top:16px;display:grid;gap:12px;justify-items:start}
+.slots{display:grid;gap:10px;width:100%;margin-top:8px}
+.slot{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;min-height:56px;padding:10px 14px;border:2px solid var(--line);border-radius:12px;background:#fff;text-align:left;font-weight:600;font-size:16px;line-height:1.3}
+.slot:hover:not(:disabled){border-color:var(--ink)}
+.slot.both{background:#FFF3C4;border-color:var(--butter)}
+.slot:disabled{cursor:not-allowed;color:var(--soft);background:#F6F6FB}
+.slot span{font-size:14px;text-align:right}
+.bar-line{height:12px;border-radius:6px;background:var(--mist);overflow:hidden;margin:12px 0}
+.bar-line i{display:block;height:100%;background:var(--tomato);border-radius:6px}
+.journey{list-style:none;margin:0;padding:0;display:grid;gap:16px}
+.journey li{display:grid;grid-template-columns:28px 1fr;gap:0 14px}
+.journey b{display:block;line-height:1.35}
+.journey span{font-size:15px;color:var(--soft)}
+.dot{width:26px;height:26px;border-radius:50%;background:var(--mist);display:grid;place-items:center;margin-top:1px;font-style:normal}
+.dot::after{content:"";width:10px;height:10px;border-radius:50%;background:#8F93BD}
+.is-now .dot{background:var(--ink)}
+.is-now .dot::after{background:var(--butter)}
+.is-done .dot{background:var(--butter)}
+.is-done .dot::after{content:"\2713";width:auto;height:auto;background:none;font-weight:700;font-size:15px;line-height:1}
+.pair{display:flex;align-items:center;gap:16px}
+@media (max-width:619px){.top .pair{flex-direction:column;align-items:flex-start;gap:10px}}
+.faces{display:flex;flex:none}
+.faces svg+svg{margin-left:-16px}
+.ava{border-radius:50%;flex:none}
+.faces .ava{border:3px solid #fff}
+.prof{display:inline-flex;align-items:center;gap:8px;font-weight:600;color:inherit;text-decoration:none;min-height:44px}
+.demo{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;border:2px dashed rgba(27,23,54,.45);border-radius:14px;padding:8px 12px;margin:0 0 18px;font-size:15px}
+.demo select{min-height:40px;border:2px solid var(--ink);border-radius:10px;background:#fff;padding:4px 8px;font-weight:600}
+.demo .link{padding:6px 0}
+.builder{display:grid;gap:22px;margin-top:20px}
+.builder .big{display:grid;place-items:center}
+.builder fieldset{border:0;margin:0;padding:0;min-width:0}
+.builder legend{font-weight:600;padding:0;margin-bottom:8px}
+.picks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.picks.sws{grid-template-columns:repeat(6,minmax(0,44px));gap:10px;padding:4px}
+.pick svg{width:100%;height:auto}
+.pick{border:3px solid transparent;border-radius:16px;padding:3px;background:none;line-height:0}
+.pick .ava{border-radius:11px}
+.pick:hover{border-color:var(--line)}
+.pick[aria-pressed=true]{border-color:var(--ink)}
+.sw{width:100%;aspect-ratio:1;padding:0;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 2px var(--line)}
+.sw[aria-pressed=true]{box-shadow:0 0 0 4px var(--ink)}
+.facts{margin:0;display:grid;gap:12px}
+.facts dt{font-size:14px;color:var(--soft)}
+.facts dd{margin:0;font-weight:600;overflow-wrap:anywhere}
 .code{display:flex;gap:10px;flex-wrap:wrap}
 .code input{width:150px;min-height:54px;border:2px solid var(--line);border-radius:12px;padding:8px 14px;font-size:24px;letter-spacing:.22em;font-weight:700;background:#fff}
 .ok{font-weight:700;background:var(--mint);border-radius:12px;padding:10px 14px}
@@ -158,11 +215,14 @@ summary{cursor:pointer;font-weight:600;padding:8px 0}
   .opts.grid .opt{min-height:104px}
   .opts.chips{grid-template-columns:repeat(3,minmax(0,1fr))}
   .steps{grid-template-columns:1fr 1fr;gap:34px 40px}
+  .picks{grid-template-columns:repeat(8,minmax(0,1fr))}
 }
 @media (min-width:860px){
   .hero{grid-template-columns:1.15fr .85fr;gap:40px;padding-block:44px 80px;align-items:center}
   .hero h1{font-size:clamp(40px,5vw,54px)}
   .app{padding-bottom:48px}
+  .builder{grid-template-columns:200px 1fr;gap:32px}
+  .builder .big{position:sticky;top:20px;align-self:start}
   .tabs{position:static;display:flex;gap:6px;padding:6px;border-radius:14px}
   .tabs a{padding:9px 18px;font-size:16px}
   .cols{display:grid;grid-template-columns:1.2fr .8fr;gap:20px;align-items:start}
@@ -180,7 +240,9 @@ summary{cursor:pointer;font-weight:600;padding:8px 0}
 
 const SCHOOLS=["Business & Accountancy","Design & Environment","Engineering","Film & Media Studies","Health Sciences","Humanities & Interdisciplinary Studies","InfoComm Technology","Life Sciences & Chemical Technology"];
 const INTERESTS=["Food hunting","Board games","Video games","Sports and gym","Music","Movies and shows","Art and design","Photography","Travel","Outdoors","Reading","Volunteering"];
-const SLOTS=["Monday afternoon","Tuesday afternoon","Wednesday afternoon","Thursday afternoon","Friday afternoon","Weekday evenings"];
+/* The same four sessions run every activity week: [label, days after Monday, start, end] */
+const SESSIONS=[["Tuesday, 3pm",1,"3.00pm","3.50pm"],["Wednesday, 2pm",2,"2.00pm","2.50pm"],["Wednesday, 5pm",2,"5.00pm","5.50pm"],["Friday, 3pm",4,"3.00pm","3.50pm"]];
+const SLOTS=SESSIONS.map(x=>x[0]);
 const TYPES={
   explorer:{name:"The Explorer",line:"You'd rather get lost somewhere new than sit in the same seat twice.",fill:"#93E6BF"},
   strategist:{name:"The Strategist",line:"You read the rules first, then you win the game.",fill:"#8FB4FF"},
@@ -198,18 +260,70 @@ const QUIZ=[
   {id:"crowd",q:"Small group or big crowd?",kind:"slide",ends:["Small group","Big crowd"],say:["Just us two","A small group","Either is fine","The more the merrier","Bring everyone"]},
   {id:"plan",q:"Plan ahead or last minute?",kind:"slide",ends:["Plan ahead","Last minute"],say:["It's in my calendar","Mostly planned","Either is fine","Mostly winging it","Text me now, I'm there"]},
   {id:"weekend",q:"What does your ideal weekend look like?",kind:"one",opts:[["A hike, a ride or a new neighbourhood","explorer"],["Making or building something","maker"],["A long lunch with friends","makan"],["A proper game night","strategist"]]},
-  {id:"challenge",q:"Which phone-free challenge would you pick first?",kind:"one",opts:[["Treasure hunt","explorer"],["Team cook-off","makan"],["Board game battle","strategist"],["Art jam","maker"]]},
+  {id:"challenge",q:"Which phone-free challenge would you pick first?",kind:"one",opts:[["Treasure hunt","explorer"],["Mini games with everyone","hype"],["Board game battle","strategist"],["Art jam","maker"]]},
   {id:"want",q:"What do you want in a Twin?",kind:"one",opts:[["Someone with the same energy"],["Someone who gets me out more"],["A study buddy"],["A makan kaki"]]},
-  {id:"free",q:"When are you usually free?",sub:"Choose every slot that works. Your Twin will share at least one.",kind:"any"}
+  {id:"free",q:"Which sessions could you make?",sub:"These run every week from Week 4 to Week 9. Choose every one that works, because your Twin will share at least one.",kind:"any"}
 ];
+/* Week 1 starts on this Monday (19 April 2027). Change it here when NP confirms the term dates. */
+const TERM_START=Date.UTC(2027,3,19);
+const day=(week,add=0)=>new Date(TERM_START+((week-1)*7+add)*864e5);
+const fmt=d=>d.toLocaleDateString("en-SG",{weekday:"short",day:"numeric",month:"short",timeZone:"UTC"}).replace(",","");
 const ACTS=[
-  {id:"hunt",name:"Treasure hunt",pts:50,code:"2051",text:"Solve campus clues together using a paper map."},
-  {id:"board",name:"Board game battle",pts:40,code:"4040",text:"Play as a team against other pairs."},
-  {id:"cook",name:"Team cook-off",pts:60,code:"6160",text:"One recipe, two people and no looking it up."},
-  {id:"art",name:"Art jam",pts:40,code:"3340",text:"Paint each other's portrait, however it turns out."}
-];
-const REWARDS=[[50,"NP Connect merchandise"],[100,"A gift card draw entry"],[150,"A second draw entry"]];
-const PAIRS=[["Kopi and Toast",170],["Left and Right Slipper",150],["Salt and Vinegar",140],["Two Left Feet",110],["Bus 74 Regulars",100],["Ctrl and Alt",90],["Milo Dinosaurs",60],["The Early Birds",50]];
+  {id:"ice",week:4,name:"Twin Break the Ice",icon:"chat",venue:"PCM classroom",code:"4104",text:"Meet your Twin in real life with conversation cards and puzzles you solve together."},
+  {id:"hunt",week:5,name:"Campus Treasure Hunt",icon:"map",venue:"Student Plaza",code:"5205",text:"Solve clues around campus with a paper map and no phones."},
+  {id:"board",week:6,name:"Board Game Challenge",icon:"dice",venue:"PCM classroom",code:"6306",text:"Play as a team against other pairs in quick rounds of tabletop games."},
+  {id:"build",week:7,name:"Build It Together",icon:"blocks",venue:"PCM classroom",code:"7407",text:"Build the tallest tower you can from recycled materials before time runs out."},
+  {id:"art",week:8,name:"Twin Art Jam",icon:"brush",venue:"PCM classroom",code:"8508",text:"Paint each other's portrait, however it turns out."},
+  {id:"finale",week:9,name:"Twin Finale Games",icon:"flag",venue:"Student Plaza",code:"9609",text:"Finish the term with mini games that every pair plays together."}
+].map(a=>({...a,pts:10}));
+const MAXPTS=ACTS.length*10;
+const REWARDS=[[20,"NP Connect merchandise"],[40,"a gift card draw entry"],[60,"a second draw entry"]];
+const cap=x=>x[0].toUpperCase()+x.slice(1);
+/* Sample pairs. Each digit is one activity: 1 means they went. */
+const PAIRS=[["Kopi and Toast","111111"],["Left and Right Slipper","110111"],["Salt and Vinegar","111011"],["Two Left Feet","101101"],["Bus 74 Regulars","011110"],["Ctrl and Alt","110010"],["Milo Dinosaurs","100100"],["The Early Birds","010001"]];
+const JOURNEY=[["Registration and quiz","Weeks 1 and 2",1,2],["Meet your Twin and book sessions","Week 3",3,3],["Six weekly challenges","Weeks 4 to 9",4,9],["Leaderboard results and rewards","Week 10",10,10]];
+
+/* Avatars: presets only, so nobody needs a real photo. Characters are [name, skin, top, extra] */
+const LOOKS=[["Sunny","#F6CFA8","#2B46F0",""],["Kai","#E3A977","#FF6A4D","glasses"],["Indie","#B97A4B","#0F8A6B",""],["Remy","#8A5530","#FFFFFF","freckles"],["Skye","#FBE0C6","#7A2BD6","freckles"],["Noor","#CF9260","#1B1736","glasses"],["Ash","#69401F","#D43F7F",""],["Pixel","#9FD8C2","#FF6A4D",""]];
+const HAIR=[["Short","short"],["Bob","bob"],["Long","long"],["Bun","bun"],["Curly","curly"],["Spiky","spiky"],["Headscarf","scarf"],["Turban","turban"]];
+const HAIRC=[["Black","#1F1A2B"],["Brown","#6B4126"],["Copper","#B9552B"],["Silver","#B9BCCB"],["Blue","#2B46F0"],["Pink","#E85FA5"]];
+const MOOD=[["Happy","happy"],["Laughing","laugh"],["Winking","wink"],["Cool","cool"],["Calm","calm"],["Surprised","wow"]];
+const BACK=[["Yellow","#FFD23F"],["Mint","#93E6BF"],["Pink","#FFB0D8"],["Sky","#8FB4FF"],["Coral","#FF8E76"],["Lilac","#C9B6FF"]];
+const AVA=[["look","Character",LOOKS],["hair","Hairstyle",HAIR],["hairc","Hair or fabric colour",HAIRC],["mood","Expression",MOOD],["back","Background",BACK]];
+const AVA0={look:0,hair:0,hairc:0,mood:0,back:0};
+function avatar(v,size=64,label=""){
+  const a={...AVA0,...v},[,skin,top,extra]=LOOKS[a.look],h=HAIR[a.hair][1],c=HAIRC[a.hairc][1],m=MOOD[a.mood][1],k="#1B1736";
+  const behind={
+    bob:`<path d="M31 58C29 31 43 21 60 21s31 10 29 37v22a7 7 0 0 1-7 7H38a7 7 0 0 1-7-7z"/>`,
+    long:`<path d="M30 58C28 29 43 20 60 20s32 9 30 38l5 46H25z"/>`,
+    bun:`<circle cx="60" cy="18" r="12"/>`,
+    scarf:`<path d="M27 62C25 30 41 18 60 18s35 12 33 44c2 18 4 32-4 40H31c-8-8-6-22-4-40z"/>`}[h]||"";
+  const part=`<path d="M34 57C32 34 45 25 60 25s28 9 26 32c-4-12-11-18-21-21-7 8-19 12-31 21z"/>`;
+  const front={
+    short:`<path d="M34 55C31 33 45 23 60 23s29 10 26 32c-3-8-7-12-13-14-11 3-25 3-33 1-3 4-5 8-6 13z"/>`,
+    bob:`<path d="M34 55C33 34 45 25 60 25s27 9 26 30c-8-5-16-7-26-7s-18 2-26 7z"/>`,
+    long:part,bun:part,
+    curly:`<circle cx="38" cy="43" r="10"/><circle cx="47" cy="32" r="11"/><circle cx="60" cy="28" r="12"/><circle cx="73" cy="32" r="11"/><circle cx="82" cy="43" r="10"/>`,
+    spiky:`<path d="M34 54l-4-15 9 3-1-15 11 8 4-16 9 13 9-12 3 15 11-6-2 15 8-2-5 12c-4-6-9-10-15-11l-6 5-6-6-7 6-6-5c-6 2-10 6-12 11z"/>`,
+    scarf:`<path fill-rule="evenodd" d="M27 62C25 30 41 18 60 18s35 12 33 44c-1 22-14 36-33 36S28 84 27 62zM39 60c0 16 9 27 21 27s21-11 21-27-8-24-21-24-21 8-21 24z"/>`,
+    turban:`<path d="M32 49C27 25 44 13 60 13s33 12 28 36c-8-7-17-11-28-17-11 6-20 10-28 17z"/><path d="M60 32C49 27 41 23 37 25M60 32c11-5 19-9 23-7" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="2.5"/>`}[h];
+  const line=`fill="none" stroke="${k}" stroke-width="3" stroke-linecap="round"`;
+  const dot=x=>`<circle cx="${x}" cy="60" r="3.4" fill="${k}"/>`,arc=(x,y)=>`<path d="M${x-5} 60q5 ${y} 10 0" ${line}/>`;
+  const smile=`<path d="M52 72q8 8 16 0" ${line}/>`;
+  const mood={
+    happy:dot(50)+dot(70)+smile,
+    laugh:arc(50,-6)+arc(70,-6)+`<path d="M50 70h20a10 10 0 0 1-20 0z" fill="${k}"/>`,
+    wink:dot(50)+arc(70,-6)+smile,
+    cool:`<path d="M39 55h42v5a8 8 0 0 1-8 7h-3a8 8 0 0 1-8-7h-4a8 8 0 0 1-8 7h-3a8 8 0 0 1-8-7z" fill="${k}"/><path d="M53 75q8 5 14-1" ${line}/>`,
+    calm:arc(50,6)+arc(70,6)+`<path d="M54 74h12" ${line}/>`,
+    wow:`<circle cx="50" cy="60" r="4.4" fill="${k}"/><circle cx="70" cy="60" r="4.4" fill="${k}"/><ellipse cx="60" cy="76" rx="4.5" ry="5.5" fill="${k}"/>`}[m];
+  const add=extra==="glasses"&&m!=="cool"?`<g fill="none" stroke="${k}" stroke-width="2.4"><circle cx="50" cy="60" r="8"/><circle cx="70" cy="60" r="8"/><path d="M58 60h4"/></g>`
+    :extra==="freckles"?`<g fill="${k}" opacity=".35"><circle cx="43" cy="69" r="1.5"/><circle cx="47" cy="71" r="1.5"/><circle cx="73" cy="71" r="1.5"/><circle cx="77" cy="69" r="1.5"/></g>`:"";
+  const ears=h==="scarf"?"":`<circle cx="35" cy="60" r="5" fill="${skin}"/><circle cx="85" cy="60" r="5" fill="${skin}"/>`;
+  return`<svg class="ava" width="${size}" height="${size}" viewBox="0 0 120 120" ${label?`role="img" aria-label="${esc(label)}"`:'aria-hidden="true"'}><rect width="120" height="120" fill="${BACK[a.back][1]}"/><g fill="${c}">${behind}</g><path d="M20 124c0-22 16-32 40-32s40 10 40 32z" fill="${top}"/><path d="M51 80h18v13a9 9 0 0 1-18 0z" fill="${skin}"/>${ears}<ellipse cx="60" cy="58" rx="25" ry="28" fill="${skin}"/>${mood}${add}<g fill="${c}">${front}</g></svg>`;
+}
+const ICONS={chat:'<path d="M4 5h16v11H11l-4 4v-4H4z"/>',map:'<path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"/>',dice:'<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M9 9h.01M15 15h.01M12 12h.01M15 9h.01M9 15h.01"/>',blocks:'<rect x="3" y="13" width="8" height="8"/><rect x="13" y="13" width="8" height="8"/><rect x="8" y="3" width="8" height="8"/>',brush:'<path d="M20 4L10 14M8 13c-3 0-4 2-4 4 0 1-1 2-2 2 2 2 8 2 9-3 0-2-1-3-3-3z"/>',flag:'<path d="M5 21V4h13l-3 4 3 4H5"/>',pin:'<path d="M12 21s7-6 7-11a7 7 0 1 0-14 0c0 5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',cal:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>'};
+const icon=(n,s=22)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[n]}</svg>`;
 
 /* Sample students, generated the same way every time */
 function rng(s){return()=>{s=(s*1664525+1013904223)>>>0;return s/4294967296}}
@@ -223,8 +337,8 @@ const SAMPLE=(()=>{
       if(q.kind==="slide")a[q.id]=Math.floor(r()*5)*25;
     });
     const pool=INTERESTS.slice();a.interests=[0,1,2].map(()=>pool.splice(Math.floor(r()*pool.length),1)[0]);
-    a.free=[...new Set([SLOTS[Math.floor(i/3)%6],pick(SLOTS),pick(SLOTS)])];
-    return{id:"s"+i,name,year:String(i%3+1),school:pick(SCHOOLS),cls:"Sample "+(i%8+1),a,type:typeOf(a),tele:"@sample_"+name.toLowerCase().replace(/ /g,"")};
+    a.free=[...new Set([SLOTS[Math.floor(i/3)%4],pick(SLOTS)])];
+    return{id:"s"+i,name,year:String(i%3+1),school:pick(SCHOOLS),cls:"Sample "+(i%8+1),a,type:typeOf(a),tele:"@sample_"+name.toLowerCase().replace(/ /g,""),ava:{look:i*5%7,hair:i*7%6,hairc:i%3,mood:i*5%6,back:(i+2)%6}};
   });
 })();
 
@@ -244,18 +358,29 @@ function score(a,b){
   return{...p,total:p.interests+p.personality+p.style+p.time,shared,slots};
 }
 function findTwin(u){
-  const ok=SAMPLE.filter(s=>s.year===u.year&&s.cls.toLowerCase()!==u.cls.toLowerCase()&&s.a.free.some(x=>u.a.free.includes(x)));
-  return ok.map(s=>({id:s.id,sc:score(u.a,s.a)})).sort((x,y)=>y.sc.total-x.sc.total)[0].id;
+  const ok=SAMPLE.filter(s=>s.id!==u.passed&&s.year===u.year&&s.cls.toLowerCase()!==u.cls.toLowerCase()&&s.a.free.some(x=>u.a.free.includes(x)));
+  return ok.map(s=>({id:s.id,sc:score(u.a,s.a)})).sort((x,y)=>y.sc.total-x.sc.total)[0]?.id;
 }
 
 /* Storage */
-const KEY="npconnect.v1";let mem={users:{},session:null};
+const KEY="npconnect.v2";let mem={users:{},session:null};
+try{localStorage.removeItem("npconnect.v1")}catch(e){}
 try{mem=JSON.parse(localStorage.getItem(KEY))||mem}catch(e){}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(mem))}catch(e){}}
 const me=()=>mem.session?mem.users[mem.session]:null;
 function scramble(s){let h=2166136261;for(const c of s)h=Math.imul(h^c.charCodeAt(0),16777619);return(h>>>0).toString(36)}
 const pts=u=>ACTS.filter(x=>u.done.includes(x.id)).reduce((t,x)=>t+x.pts,0);
 const done=u=>!!u.twin;
+const twinOf=u=>SAMPLE.find(s=>s.id===u.twin);
+const revealed=u=>u.week>=3;
+const when=(a,n)=>{const x=SESSIONS[n];return`${fmt(day(a.week,x[1]))}, ${x[2]} to ${x[3]}`};
+const nextUp=u=>ACTS.find(a=>a.week>=u.week&&!u.done.includes(a.id)&&u.book[a.id]!==undefined);
+const toBook=u=>ACTS.filter(a=>a.week>=u.week&&!u.done.includes(a.id)&&u.book[a.id]===undefined);
+const pairPts=(bits,week)=>ACTS.filter((a,i)=>a.week<week&&bits[i]==="1").length*10;
+function board(u){
+  const p=pts(u),all=[...PAIRS.map(x=>({n:x[0],p:pairPts(x[1],u.week)})),{n:u.pair,p,me:1}].sort((a,b)=>b.p-a.p||(b.me||0)-(a.me||0));
+  return{all,p,rank:x=>all.findIndex(y=>y.p===x.p)+1,mine:all.find(x=>x.me),above:all.filter(x=>x.p>p).pop()};
+}
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const $=s=>document.querySelector(s),app=$("#app");
 const go=h=>{if(location.hash==="#"+h)render();else location.hash=h};
@@ -282,12 +407,12 @@ const bar=(right="")=>`<header class="wrap bar"><a class="logo" href="#/">NP Con
 const pages={
 "/"(){
   bg("var(--butter)");const u=me();
-  app.innerHTML=bar(u?`<a class="link" href="#/challenges">My challenges</a>`:`<a class="link" href="#/signin">Sign in</a>`)+`
+  app.innerHTML=bar(u?`<a class="link" href="#/home">My home</a>`:`<a class="link" href="#/signin">Sign in</a>`)+`
   <section class="wrap hero"><div class="copy">
     <h1 tabindex="-1"><span>Meet Your Twin.</span><span>Make Memories.</span><span>Go Offline.</span></h1>
     <p class="hook">What if your next campus bestie is someone you've never met?</p>
     <p>NP Connect matches you with a fellow NP student who shares your interests and personality. Together, you'll participate in fun, device-free PCM activities, complete challenges and build meaningful friendships beyond the screen.</p>
-    <button class="btn" data-go="${u?(done(u)?"/twin":"/quiz"):"/register"}">Find My Twin →</button>
+    <button class="btn" data-go="${u?(done(u)?"/home":"/quiz"):"/register"}">Find My Twin →</button>
     <p>⏱️ Takes only 2 to 3 minutes. Free for NP students.</p>
   </div>${twins(true)}</section>
   <section class="how"><div class="wrap"><h2>How does it work?</h2><ol class="steps">
@@ -323,11 +448,10 @@ const pages={
       ${field("email","NP student email","email",'autocomplete="email" inputmode="email"',"Ends in @connect.np.edu.sg")}
       <div class="row two">${select("school","School",SCHOOLS)}${field("course","Diploma course","text")}</div>
       <div class="row two">${select("year","Academic year",["1","2","3"],"Year ")}${field("cls","Class","text",'autocapitalize="characters"')}</div>
-      <div class="row two">${field("tele","Telegram @","text",'autocapitalize="none"')}${field("ig","Instagram handle","text",'autocapitalize="none"')}</div>
-      <p class="hint" style="margin-top:-8px">Give at least one. Your Twin only sees it after you both say hi.</p>
+      ${field("tele","Telegram username","text",'autocapitalize="none" autocomplete="off"',"Your Twin only sees this after you both accept.")}
       ${field("pin","Create a 6-digit PIN","password",'inputmode="numeric" maxlength="6" autocomplete="off"',"You'll use it to sign in and check your points. Don't reuse a PIN from your bank or phone.")}
       <div class="field"><label class="check"><input type="checkbox" id="f-ok"><span>I understand that participation is voluntary and agree to my information being used for matching and programme coordination.</span></label><p class="err" id="e-ok"></p></div>
-      <button class="btn wide">Start the quiz</button>
+      <button class="btn wide">Next: make your avatar</button>
     </form></section></div>`;
 },
 "/quiz"(){
@@ -342,7 +466,7 @@ const pages={
     <div class="prog" role="progressbar" aria-label="Quiz progress" aria-valuemin="0" aria-valuemax="10" aria-valuenow="${i+1}"><i style="width:${(i+1)*10}%"></i></div>
     <div class="qtop">${i?`<button class="link" data-act="back">Back</button>`:"<span></span>"}<span>${i+1} of ${QUIZ.length}</span></div>
     <h1 tabindex="-1">${q.q}</h1>${q.sub?`<p>${q.sub}</p>`:""}${body}
-    ${q.kind==="one"?"":`<p class="err" id="e-q" role="alert" style="margin-bottom:12px;color:var(--ink)"></p><button class="btn" data-act="next">${i===9?"Find my Twin":"Next"}</button>`}
+    ${q.kind==="one"?"":`<p class="err" id="e-q" role="alert" style="margin-bottom:12px;color:var(--ink)"></p><button class="btn" data-act="next">${i===9?"Finish":"Next"}</button>`}
   </section></div>`;
 },
 "/match"(){
@@ -352,73 +476,132 @@ const pages={
   const t2=setTimeout(()=>{if(location.hash==="#/match")go("/twin")},3500);
   leave=()=>{clearTimeout(t1);clearTimeout(t2)};
 },
-"/twin"(){
-  bg("var(--pink)");const u=me(),t=SAMPLE.find(s=>s.id===u.twin),s=score(u.a,t.a);
-  const rows=[["Interests",s.interests,40],["Personality",s.personality,30],["How you like to hang out",s.style,20],["Shared free time",s.time,10]];
-  shell("/twin",`<div class="top"><div><h1 tabindex="-1">You and ${t.name}</h1><p>${t.name} is ${TYPES[t.type].name}, a Year ${t.year} student from another class. (Sample student for this prototype.)</p></div><p class="pts">${s.total}% <small>match</small></p></div>
-  <div class="cols"><div>
-    <section class="panel"><h2>Why you two</h2><dl class="why">${rows.map(r=>`<div><dt>${r[0]}</dt><dd>${r[1]} of ${r[2]}</dd><i style="--w:${r[1]/r[2]*100}%"></i></div>`).join("")}</dl>
-    <p style="margin-top:18px">${s.shared.length?`You both like ${listing(s.shared).toLowerCase()}.`:"You like different things, so you'll have plenty to show each other."} You're both free on ${listing(s.slots).replace("Weekday","weekday")}.</p></section>
+"/avatar"(){
+  bg("var(--pink)");const u=me(),first=!done(u);
+  app.innerHTML=bar()+`<div class="wrap"><section class="sheet wide"><h1 tabindex="-1">Make your avatar</h1><p>This is how your Twin sees you before you meet, so you never need to upload a photo.</p>
+  <div class="builder"><div class="big" id="avabig">${avatar(u.ava,180,"Your avatar")}</div><div style="display:grid;gap:20px;min-width:0">
+  ${AVA.map(([k,label,list])=>`<fieldset><legend>${label}</legend><div class="picks ${k==="hairc"||k==="back"?"sws":""}" data-set="${k}">${picks(u,k,list)}</div></fieldset>`).join("")}
+  <div style="display:flex;flex-wrap:wrap;gap:12px"><button class="btn" data-go="${first?"/quiz":"/profile"}">${first?"Start the quiz":"Done"}</button><button class="btn line" data-act="shuffle">Surprise me</button></div></div></div></section></div>`;
+},
+"/home"(){
+  bg("#D3EADD");const u=me(),t=twinOf(u),p=pts(u),w=u.week,n=nextUp(u),open=toBook(u),next=REWARDS.find(r=>r[0]>p),b=board(u);
+  const seen=revealed(u)&&(u.seen||u.hi);
+  let hero;
+  if(!revealed(u))hero=`<span class="chip go">Registration period</span><h2>You're in for Term 1</h2><p>Your quiz is done. Twin results come out on ${fmt(day(2,6))}, just before Week 3 begins.</p>`;
+  else if(!u.hi&&w<10)hero=`<span class="chip now">Twin results are out</span><h2>Your Twin is ready</h2><p>Accept your Twin, then book your sessions together.</p><button class="btn" data-go="${u.seen?"/twin":"/match"}">Meet my Twin</button>`;
+  else if(w>=10)hero=`<span class="chip now">Term 1 results</span><h2>${u.hi?`You and ${t.name}`:"Your pair"} finished #${b.rank(b.mine)}</h2><p>You earned ${p} points this term. Rewards are given out this week.</p><button class="btn" data-go="/leaderboard">See the leaderboard</button>`;
+  else if(n)hero=`<span class="chip now">${n.week===w?"This week":"Next up, Week "+n.week}</span><h2>${n.name}</h2><ul class="meta" style="margin:0"><li>${icon("cal")}<span>${when(n,u.book[n.id])}</span></li><li>${icon("pin")}<span>${n.venue} (proposed)</span></li></ul><button class="btn line small" data-go="/challenges">See details</button>`;
+  else if(open.length)hero=`<span class="chip now">Week ${open[0].week}</span><h2>Book ${open[0].name}</h2><p>Choose a session that you and ${t.name} can both make.</p><button class="btn" data-go="/challenges">Choose a session</button>`;
+  else hero=`<span class="chip go">All done</span><h2>No more sessions this term</h2><p>Results and rewards come out in Week 10.</p>`;
+  const soon=ACTS.filter(a=>a.week>=w&&a!==n&&!u.done.includes(a.id)).slice(0,2);
+  const jState=j=>j[2]===1||w>j[3]||(j[2]===3&&u.hi)?"is-done":w>=j[2]?"is-now":"";
+  shell("/home",`<h1 tabindex="-1" class="hello">Your next campus adventure awaits!</h1><div class="cols"><div>
+    <section class="panel stack">${hero}</section>
+    <section class="panel"><h2>Your Twin</h2><div class="pair"><div class="faces">${avatar(u.ava,72,"You")}${seen?avatar(t.ava,72,t.name):""}</div><p>${!revealed(u)?"Still a secret until the results are out.":u.hi?`<b>You and ${t.name}</b><br>${t.tele}`:u.seen?`<b>${t.name}</b> is waiting for you to accept.`:"Ready to meet you."}</p></div></section>
+    ${soon.length?`<section class="panel"><h2>Coming up</h2><ul class="list">${soon.map(a=>`<li style="grid-template-columns:52px 1fr"><div class="tile">${icon(a.icon,26)}</div><div><h3>${a.name}</h3><p style="margin-top:4px">${u.book[a.id]!==undefined?"Booked for "+when(a,u.book[a.id]):`Week ${a.week}, from ${fmt(day(a.week,1))}`}</p></div></li>`).join("")}</ul><a class="link" href="#/challenges">View all six challenges</a></section>`:""}
   </div><div>
-    <section class="panel stack">${face(t.type,120)}
-      ${u.hi?`<h2 style="margin:0">${t.name} said hi back</h2><p>Telegram: <b>${t.tele}</b></p><p>Not sure what to say? Ask ${t.name} where to get the best food near campus, then go there together.</p>`
-      :`<h2 style="margin:0">Break the ice</h2><p>Your contact details are only shared once you both say hi.</p><button class="btn" data-act="hi">Say hi to ${t.name}</button>`}
-    </section>
+    <section class="panel"><h2>Your progress</h2>${progress(u)}<p>${next?`${next[0]-p} more points to get ${next[1]}.`:"You've unlocked every reward this term."}</p></section>
+    <section class="panel"><h2>Your term journey</h2><ol class="journey">${JOURNEY.map(j=>`<li class="${jState(j)}"><i class="dot" aria-hidden="true"></i><div><b>${j[0]}</b><span>${j[1]}, ${fmt(day(j[2]))} to ${fmt(day(j[3],4))}</span></div></li>`).join("")}</ol></section>
+  </div></div><p style="font-weight:600;margin-bottom:12px">That's all you need. Put your phone away and enjoy your day.</p>`);
+},
+"/twin"(){
+  bg("var(--pink)");const u=me();
+  if(!revealed(u))return shell("/twin",`<div class="top"><div><h1 tabindex="-1">Your Twin is on the way</h1><p>Results come out on ${fmt(day(2,6))}, just before Week 3 begins.</p></div></div><section class="panel stack">${face(u.type,120)}<h2 style="margin:0">You're ${TYPES[u.type].name}</h2><p>${TYPES[u.type].line}</p></section>`);
+  if(!u.seen){u.seen=true;save()}
+  const t=twinOf(u),s=score(u.a,t.a);
+  const rows=[["Interests",s.interests,40],["Personality",s.personality,30],["How you like to hang out",s.style,20],["Sessions you can both make",s.time,10]];
+  const other=!u.hi&&!u.passed&&findTwin({...u,passed:u.twin});
+  shell("/twin",`<div class="top"><div class="pair"><div class="faces">${avatar(u.ava,84,"You")}${avatar(t.ava,84,t.name)}</div><div><h1 tabindex="-1">You and ${t.name}</h1><p>${t.name} is ${TYPES[t.type].name}, a Year ${t.year} student from another class. (Sample student for this prototype.)</p></div></div><p class="pts">${s.total}% <small>match</small></p></div>
+  <div class="cols"><div>
+    <section class="panel stack">${u.hi?`<h2 style="margin:0">You're officially Twins</h2><p>${t.name} accepted too. Say hi on Telegram: <b>${t.tele}</b></p><p>Not sure what to say? Ask ${t.name} where to get the best food near campus, then go there together.</p><button class="btn" data-go="/challenges">Book our sessions</button>`
+      :`<h2 style="margin:0">Accept your Twin</h2><p>Telegram usernames are only shared once you both accept. You can book sessions together after that.</p><button class="btn" data-act="hi">Accept ${t.name}</button>${other?`<button class="link" style="text-align:left" data-act="another">Ask for a different Twin (you can do this once)</button>`:""}`}</section>
+    <section class="panel"><h2>Why you two</h2><dl class="why">${rows.map(r=>`<div><dt>${r[0]}</dt><dd>${r[1]} of ${r[2]}</dd><i style="--w:${r[1]/r[2]*100}%"></i></div>`).join("")}</dl>
+    <p style="margin-top:18px">${s.shared.length?`You both like ${listing(s.shared).toLowerCase()}.`:"You like different things, so you'll have plenty to show each other."} You can both make ${listing(s.slots.map(x=>x.replace(",","")))}.</p></section>
+  </div><div>
     <section class="panel stack">${face(u.type,96)}<h2 style="margin:0">You're ${TYPES[u.type].name}</h2><p>${TYPES[u.type].line}</p></section>
     <section class="panel"><h2>Your pair name</h2><p class="note">This is what everyone sees on the leaderboard, so your real names stay private.</p>
       <form class="pairname" id="pair"><input id="pairname" maxlength="24" aria-label="Pair name" value="${esc(u.pair)}"><button class="btn small">Save</button></form><p class="ok" id="pairok" role="status" style="margin-top:12px"></p></section>
   </div></div>`);
 },
 "/challenges"(){
-  bg("var(--mint)");const u=me(),p=pts(u),t=SAMPLE.find(s=>s.id===u.twin);
-  const next=REWARDS.find(r=>r[0]>p);
-  shell("/challenges",`<div class="top"><div><h1 tabindex="-1">Term 1 challenges</h1><p>${next?`You and ${t.name} need ${next[0]-p} more points for the next reward.`:`You and ${t.name} have unlocked every reward this term.`}</p></div><p class="pts">${p} <small>points</small></p></div>
+  bg("var(--mint)");const u=me(),p=pts(u);
+  shell("/challenges",`<div class="top"><div><h1 tabindex="-1">Term 1 challenges</h1><p>Six weeks. Six challenges. One Twin.</p></div></div>
   <div class="cols"><div>
-    <section class="panel"><h2>Activities</h2><ul class="list">${ACTS.map(a=>`<li><h3>${a.name}</h3><span class="tag ${u.done.includes(a.id)?"done":""}">${u.done.includes(a.id)?"Done, ":""}${a.pts} points</span><p>${a.text}</p></li>`).join("")}</ul></section>
-    <section class="panel"><h2>Rewards</h2><p style="margin-bottom:14px">Given out at the end of each term. Points then reset, so every pair gets a fresh start.</p><div class="track">${REWARDS.map(r=>`<div class="${p>=r[0]?"got":""}"><b>${r[0]}</b>${r[1]}${p>=r[0]?" (unlocked)":""}</div>`).join("")}</div></section>
+    <section class="panel"><h2>Your progress</h2>${progress(u)}<p class="note">Every challenge is voluntary. You can join one, some or all six.</p></section>
+    ${ACTS.map(a=>actCard(u,a)).join("")}
   </div><div>
-    <section class="panel"><h2>Add your points</h2><p style="margin-bottom:14px">Your facilitator gives you a code at the end of each activity.</p>
-      <form id="code" novalidate><label class="lab" for="codein">4-digit code</label><div class="code" style="margin-top:6px"><input id="codein" inputmode="numeric" maxlength="4" autocomplete="off"><button class="btn">Add</button></div><p class="err" id="e-code" role="alert" style="margin-top:8px"></p><p class="ok" id="codeok" role="status" style="margin-top:12px">${esc(flash)}</p></form>
-      <details style="margin-top:10px"><summary>Codes for this demo</summary><p>${ACTS.map(a=>a.name+": "+a.code).join("<br>")}</p></details></section>
     <section class="panel"><h2>Phone Hotel</h2><p>Both of you put your phones on silent and check them in when you arrive. They stay on a rack everyone can see, each in its own numbered slot. You collect them when the activity ends.</p><p style="margin-top:12px">You only earn points if both phones are checked in. If you need yours for a medical or family reason, tell the facilitator. You can keep it and still earn your points.</p></section>
-  </div></div>`);flash="";
+    <section class="panel"><h2>Rewards</h2><p style="margin-bottom:14px">Given out in Week 10. Points then reset, so every pair gets a fresh start next term.</p><div class="track">${REWARDS.map(r=>`<div class="${p>=r[0]?"got":""}"><b>${r[0]}</b>${cap(r[1])}${p>=r[0]?" (unlocked)":""}</div>`).join("")}</div></section>
+    <p class="note" style="color:var(--ink);margin-bottom:20px">Dates, times and venues are proposed and still need NP's approval.</p>
+  </div></div>`);flash=null;
 },
 "/leaderboard"(){
-  bg("#8FB4FF");const u=me(),p=pts(u);
-  const all=[...PAIRS.map(x=>({n:x[0],p:x[1]})),{n:u.pair,p,me:1}].sort((a,b)=>b.p-a.p||(b.me||0)-(a.me||0));
-  const rank=x=>all.findIndex(y=>y.p===x.p)+1,mine=all.find(x=>x.me),above=all.filter(x=>x.p>p).pop();
-  shell("/leaderboard",`<div class="top"><div><h1 tabindex="-1">Leaderboard</h1><p>${above?`You're ${above.p-p} points behind ${esc(above.n)}.`:"You're at the top. Enjoy the view."} Scores reset every term.</p></div><p class="pts">#${rank(mine)} <small>of ${all.length}</small></p></div>
-  <section class="panel scroll"><table><thead><tr><th>Rank</th><th>Pair</th><th>Points</th></tr></thead><tbody>${all.map(x=>`<tr class="${x.me?"me":""}"><td>${rank(x)}</td><td>${esc(x.n)}${x.me?" (you)":""}</td><td>${x.p}</td></tr>`).join("")}</tbody></table></section>
-  <p class="note" style="color:var(--ink)">The other pairs are sample data for this prototype.</p>`);
+  bg("#8FB4FF");const u=me(),b=board(u),end=u.week>=10;
+  if(!b.all[0].p)return shell("/leaderboard",`<div class="top"><div><h1 tabindex="-1">Leaderboard</h1><p>Everyone starts on zero.</p></div></div><section class="panel stack"><h2 style="margin:0">No points yet</h2><p>The first points come from ${ACTS[0].name}, which starts on ${fmt(day(4,1))}. Come back after that to see where you two stand.</p></section>`);
+  shell("/leaderboard",`<div class="top"><div><h1 tabindex="-1">${end?"Final results":"Leaderboard"}</h1><p>${end?`Term 1 is over. Your pair earned ${b.p} points.`:(b.above?`You're ${b.above.p-b.p} points behind ${esc(b.above.n)}.`:"You're at the top. Enjoy the view.")+" Final results come out in Week 10."}</p></div><p class="pts">#${b.rank(b.mine)} <small>of ${b.all.length}</small></p></div>
+  ${end?`<section class="panel"><h2>Your rewards</h2><p>${b.p>=REWARDS[0][0]?`You unlocked ${listing(REWARDS.filter(r=>b.p>=r[0]).map(r=>r[1]))}.`:"You didn't reach 20 points this term. Points reset next term, so you can try again."}</p></section>`:""}
+  <section class="panel scroll"><table><thead><tr><th>Rank</th><th>Pair</th><th>Points</th></tr></thead><tbody>${b.all.map(x=>`<tr class="${x.me?"me":""}"><td>${b.rank(x)}</td><td>${esc(x.n)}${x.me?" (you)":""}</td><td>${x.p}</td></tr>`).join("")}</tbody></table></section>
+  <p class="note" style="color:var(--ink)">Pairs with the same points share a rank. The other pairs are sample data for this prototype.</p>`);
+},
+"/profile"(){
+  bg("#C9B6FF");const u=me();
+  shell("/profile",`<div class="top"><h1 tabindex="-1">My profile</h1></div><div class="cols"><div>
+    <section class="panel"><div class="pair">${avatar(u.ava,110,"Your avatar")}<div class="stack"><h2 style="margin:0">${esc(u.name)}</h2><button class="btn small" data-go="/avatar">Change avatar</button></div></div></section>
+    <section class="panel"><h2>Telegram username</h2><p class="note">Your Twin only sees this after you both accept.</p><form class="pairname" id="tele" novalidate><input id="f-tele" aria-label="Telegram username" aria-describedby="e-tele" autocapitalize="none" autocomplete="off" value="${esc(u.tele)}"><button class="btn small">Save</button></form><p class="err" id="e-tele" role="alert" style="margin-top:8px"></p><p class="ok" id="teleok" role="status" style="margin-top:12px"></p></section>
+  </div><div>
+    <section class="panel"><h2>My details</h2><dl class="facts">${[["Email",u.email],["School",u.school],["Course",u.course],["Year and class","Year "+u.year+", "+u.cls],["Sessions I can make",listing(u.a.free.map(x=>x.replace(",","")))]].map(x=>`<div><dt>${x[0]}</dt><dd>${esc(x[1])}</dd></div>`).join("")}</dl></section>
+    <section class="panel stack"><button class="btn line small" data-act="signout">Sign out</button><button class="link" style="text-align:left" data-act="remove">Leave NP Connect and delete my details</button></section>
+  </div></div>`);
 }};
+
+function progress(u){const p=pts(u);return`<div style="display:flex;justify-content:space-between;gap:12px;font-weight:700"><span>${u.done.length} of 6 challenges</span><span>${p}/${MAXPTS} points</span></div><div class="bar-line"><i style="width:${p/MAXPTS*100}%"></i></div>`}
+function actCard(u,a){
+  const t=twinOf(u),b=u.book[a.id],now=u.week===a.week;let st;
+  const code=`<form class="codeform" data-id="${a.id}" novalidate style="width:100%"><label class="lab" for="c-${a.id}">Code from your facilitator</label><div class="code" style="margin-top:6px"><input id="c-${a.id}" inputmode="numeric" maxlength="4" autocomplete="off"><button class="btn">Add points</button></div><p class="err" role="alert" style="margin-top:8px"></p><p class="hint" style="margin-top:8px">Demo code: ${a.code}</p></form>`;
+  if(u.done.includes(a.id))st=`<span class="chip go">Done, 10 points earned</span>`;
+  else if(!u.hi)st=`<span class="chip">Booking opens after you accept your Twin</span>`;
+  else if(b!==undefined)st=`<p><b>Booked: ${when(a,b)}</b></p>${u.week>=a.week?code:`<button class="link" style="padding:0" data-cancel="${a.id}">Change session</button>`}`;
+  else if(u.week>a.week)st=`<span class="chip">This one has passed</span>`;
+  else st=`<details ${toBook(u)[0]===a?"open":""} style="width:100%"><summary>Choose a session with ${t.name}</summary><div class="slots">${SESSIONS.map((x,n)=>{const mine=u.a.free.includes(x[0]),theirs=t.a.free.includes(x[0]);return`<button class="slot ${mine&&theirs?"both":""}" data-slot="${n}" data-id="${a.id}" ${theirs?"":"disabled"}>${when(a,n)}<span>${mine&&theirs?"You can both make it":theirs?`${t.name} can make it`:`${t.name} can't make it`}</span></button>`}).join("")}</div></details>`;
+  const msg=flash&&flash.id===a.id?`<p class="ok" role="status">${flash.text}</p>`:"";
+  return`<section class="panel" id="act-${a.id}"><div class="act-top"><span class="chip ${now?"now":""}">Week ${a.week}${now?", on now":""}</span><span class="chip go">+10 points</span></div><div class="act-main"><div class="tile">${icon(a.icon,26)}</div><h2>${a.name}</h2><p>${a.text}</p></div>
+  <ul class="meta"><li>${icon("cal")}<span>${fmt(day(a.week,1))} to ${fmt(day(a.week,4))}, ${SESSIONS.length} sessions to choose from</span></li><li>${icon("clock")}<span>50 minutes</span></li><li>${icon("pin")}<span>${a.venue} (proposed)</span></li></ul><div class="state">${msg}${st}</div></section>`;
+}
+function picks(u,k,list){return list.map((x,i)=>`<button class="${k==="hairc"||k==="back"?"sw":"pick"}" ${k==="hairc"||k==="back"?`style="background:${x[1]}"`:""} data-ava="${k}" data-v="${i}" aria-pressed="${u.ava[k]===i}" aria-label="${x[0]}" title="${x[0]}">${k==="hairc"||k==="back"?"":avatar({...u.ava,[k]:i},60)}</button>`).join("")}
+function drawAva(){const u=me();$("#avabig").innerHTML=avatar(u.ava,180,"Your avatar");AVA.forEach(([k,,list])=>{$(`[data-set="${k}"]`).innerHTML=picks(u,k,list)})}
 
 const listing=a=>a.length<2?a[0]||"":a.slice(0,-1).join(", ")+" and "+a[a.length-1];
 function field(id,label,type,attr="",hint=""){return`<div class="field"><label for="f-${id}">${label}</label><input id="f-${id}" name="${id}" type="${type}" ${attr} aria-describedby="e-${id}${hint?" h-"+id:""}">${hint?`<p class="hint" id="h-${id}">${hint}</p>`:""}<p class="err" id="e-${id}"></p></div>`}
 function select(id,label,opts,pre=""){return`<div class="field"><label for="f-${id}">${label}</label><select id="f-${id}" name="${id}" aria-describedby="e-${id}"><option value="">Choose one</option>${opts.map(o=>`<option value="${esc(o)}">${pre}${esc(o)}</option>`).join("")}</select><p class="err" id="e-${id}"></p></div>`}
 function shell(cur,html){
-  const t=[["/challenges","Challenges"],["/leaderboard","Leaderboard"],["/twin","My Twin"]];
-  app.innerHTML=bar(`<button class="link" data-act="signout">Sign out</button>`)+`<div class="wrap app"><nav class="tabs on-dark" aria-label="Main">${t.map(x=>`<a href="#${x[0]}" ${x[0]===cur?'aria-current="page"':""}>${x[1]}</a>`).join("")}</nav><div style="height:14px"></div>${html}
-  <details><summary>My details</summary><p>Signed in as ${esc(me().name)}, ${esc(me().email)}.</p><button class="link" data-act="remove">Leave NP Connect and delete my details</button></details></div>`;
+  const u=me(),t=[["/home","Home"],["/challenges","Challenges"],["/leaderboard","Leaderboard"],["/twin","My Twin"]];
+  app.innerHTML=bar(`<a class="prof" href="#/profile" ${cur==="/profile"?'aria-current="page"':""}>${avatar(u.ava,44)}<span>Profile</span></a>`)+`<div class="wrap app"><nav class="tabs on-dark" aria-label="Main">${t.map(x=>`<a href="#${x[0]}" ${x[0]===cur?'aria-current="page"':""}>${x[1]}</a>`).join("")}</nav><div style="height:14px"></div>
+  <div class="demo"><label for="wk"><b>Demo view:</b></label><select id="wk">${[2,3,4,5,6,7,8,9,10].map(n=>`<option value="${n}" ${n===u.week?"selected":""}>Week ${n}</option>`).join("")}</select>${u.week<10?`<button class="link" data-act="week">Next week</button>`:""}</div>${html}</div>`;
 }
 
-let flash="",leave=null;
+let flash=null,leave=null;
 function focusTop(){scrollTo(0,0);app.querySelector("h1")?.focus({preventScroll:true})}
 function render(){
   if(leave){leave();leave=null}
   let r=location.hash.slice(1)||"/";const u=me();
   if(!pages[r])r="/";
-  if(["/quiz","/match","/twin","/challenges","/leaderboard"].includes(r)){
+  if(["/avatar","/quiz","/match","/home","/twin","/challenges","/leaderboard","/profile"].includes(r)){
     if(!u)return go("/signin");
-    if(r!=="/quiz"&&!done(u))return go("/quiz");
+    if(r!=="/quiz"&&r!=="/avatar"&&!done(u))return go("/quiz");
+    if(r==="/match"&&!revealed(u))return go("/home");
   }
-  if(u&&r==="/quiz"&&done(u))return go("/twin");
-  if(u&&(r==="/signin"||r==="/register"))return go(done(u)?"/challenges":"/quiz");
+  if(u&&r==="/quiz"&&done(u))return go("/home");
+  if(u&&(r==="/signin"||r==="/register"))return go(done(u)?"/home":"/quiz");
   pages[r]();focusTop();
 }
+/* Redraw the challenges without jumping back to the top */
+function stay(id){pages["/challenges"]();const c=$("#act-"+id);c?.scrollIntoView({block:"center"});c?.querySelector(".state button,.state input,.state summary")?.focus({preventScroll:true})}
 function setErr(id,msg){const e=$("#e-"+id),f=$("#f-"+id);if(e)e.textContent=msg||"";if(f)msg?f.setAttribute("aria-invalid","true"):f.removeAttribute("aria-invalid")}
 function finish(u){u.type=typeOf(u.a);u.twin=findTwin(u);save()}
-function nextQ(){const u=me();u.step=(u.step||0)+1;if(u.step>=QUIZ.length){u.step=QUIZ.length-1;finish(u);go("/match")}else{save();render()}}
-const blank=o=>({a:{},step:0,done:[],pair:"You two",hi:false,...o});
+function nextQ(){const u=me();u.step=(u.step||0)+1;if(u.step>=QUIZ.length){u.step=QUIZ.length-1;finish(u);go(revealed(u)?"/match":"/home")}else{save();render()}}
+const blank=o=>({a:{},step:0,done:[],book:{},week:2,ava:{...AVA0},pair:"You two",hi:false,seen:false,...o});
+const TELE=/^@?[A-Za-z][A-Za-z0-9_]{4,31}$/,TELE_MSG="Enter your Telegram username. It starts with a letter and has at least 5 letters, numbers or underscores.";
+const at=s=>"@"+s.replace(/^@+/,"");
 
 document.addEventListener("click",e=>{
   const b=e.target.closest("button");if(!b)return;const d=b.dataset,u=me();
@@ -428,7 +611,13 @@ document.addEventListener("click",e=>{
     if(i>=0)s.splice(i,1);else if(q.kind==="three"&&s.length===3){$("#e-q").textContent="That's 3 already. Tap one to take it out first.";return}else s.push(d.many);
     save();$("#e-q").textContent="";
     document.querySelectorAll("[data-many]").forEach(o=>{const n=s.indexOf(o.dataset.many);o.setAttribute("aria-pressed",n>=0);o.textContent=(q.kind==="three"&&n>=0?n+1+". ":"")+o.dataset.many});return}
+  if(d.ava){u.ava[d.ava]=+d.v;save();drawAva();return $(`[data-ava="${d.ava}"][data-v="${d.v}"]`).focus()}
+  if(d.slot!==undefined){const a=ACTS.find(x=>x.id===d.id);u.book[a.id]=+d.slot;save();flash={id:a.id,text:`You're booked in. ${twinOf(u).name} confirmed it too.`};return stay(a.id)}
+  if(d.cancel){delete u.book[d.cancel];save();stay(d.cancel);const x=$("#act-"+d.cancel+" details");if(x)x.open=true;return}
   switch(d.act){
+    case"week":u.week=Math.min(10,u.week+1);save();return render();
+    case"shuffle":AVA.forEach(([k,,list])=>{u.ava[k]=Math.floor(Math.random()*list.length)});save();return drawAva();
+    case"another":u.passed=u.twin;u.twin=findTwin(u);u.seen=false;save();return go("/match");
     case"back":u.step--;save();return render();
     case"next":{const q=QUIZ[u.step];
       if(q.kind==="slide")u.a[q.id]=+$("#slider").value;
@@ -440,16 +629,16 @@ document.addEventListener("click",e=>{
     case"remove":if(confirm("Delete your details, Twin and points from this browser?")){delete mem.users[mem.session];mem.session=null;save();go("/")}return;
     case"wipe":if(confirm("Erase every NP Connect account saved in this browser?")){mem={users:{},session:null};save();render()}return;
     case"sample":{const id="sample.student@connect.np.edu.sg";
-      if(!mem.users[id]){const s=blank({name:"Sample Student",email:id,school:SCHOOLS[0],course:"Business Studies",year:"2",cls:"Demo",tele:"@sample",ig:"",pin:"",step:9,pair:"Roti and Prata",done:["hunt","board"],
-        a:{break:0,interests:["Food hunting","Board games","Travel"],chat:1,strangers:2,crowd:50,plan:75,weekend:2,challenge:1,want:3,free:["Wednesday afternoon","Friday afternoon"]}});mem.users[id]=s;finish(s)}
-      mem.session=id;save();return go("/challenges")}
+      if(!mem.users[id]){const s=blank({name:"Sample Student",email:id,school:SCHOOLS[0],course:"Business Studies",year:"2",cls:"Demo",tele:"@sample_student",pin:"",step:9,week:6,seen:true,hi:true,pair:"Roti and Prata",ava:{look:1,hair:4,hairc:1,mood:0,back:3},done:["ice","hunt"],
+        a:{break:0,interests:["Food hunting","Board games","Travel"],chat:1,strangers:2,crowd:50,plan:75,weekend:2,challenge:1,want:3,free:["Wednesday, 2pm","Friday, 3pm"]}});mem.users[id]=s;finish(s);const f=SLOTS.indexOf(s.a.free.find(x=>twinOf(s).a.free.includes(x)));ACTS.slice(0,3).forEach(a=>s.book[a.id]=f)}
+      mem.session=id;save();return go("/home")}
   }
 });
 document.addEventListener("input",e=>{
   const t=e.target;
   if(t.id==="slider"){const q=QUIZ[me().step];$("#say").textContent=q.say[t.value/25];t.setAttribute("aria-valuetext",q.say[t.value/25])}
-  if(t.id==="codein")$("#e-code").textContent="";
-  if(t.id?.startsWith("f-")){setErr(t.id.slice(2),"");if(t.id==="f-ig")setErr("tele","");if($("#e-form"))$("#e-form").textContent=""}
+  if(t.id?.startsWith("c-"))t.closest("form").querySelector(".err").textContent="";
+  if(t.id?.startsWith("f-")){setErr(t.id.slice(2),"");if($("#e-form"))$("#e-form").textContent=""}
 });
 document.addEventListener("submit",e=>{
   e.preventDefault();const id=e.target.id,val=k=>($("#f-"+k)?.value||"").trim();
@@ -457,27 +646,27 @@ document.addEventListener("submit",e=>{
   if(id==="register"){
     const er={name:!val("name")&&"Enter your full name.",email:mailBad?"Enter your NP email, ending in @connect.np.edu.sg.":mem.users[mail]&&"This email already has a profile. Sign in instead.",
       school:!val("school")&&"Choose your school.",course:!val("course")&&"Enter your diploma course.",year:!val("year")&&"Choose your year.",cls:!val("cls")&&"Enter your class, for example TB02.",
-      tele:!val("tele")&&!val("ig")&&"Enter your Telegram or Instagram.",pin:!/^\d{6}$/.test(val("pin"))&&"Use exactly 6 digits.",ok:!$("#f-ok").checked&&"Tick the box to join. It's your choice."};
+      tele:!TELE.test(val("tele"))&&TELE_MSG,pin:!/^\d{6}$/.test(val("pin"))&&"Use exactly 6 digits.",ok:!$("#f-ok").checked&&"Tick the box to join. It's your choice."};
     let first;for(const k in er){setErr(k,er[k]);if(er[k]&&!first)first=k}
     if(first)return $("#f-"+first).focus();
-    const at=s=>s?"@"+s.replace(/^@+/,""):"";
-    mem.users[mail]=blank({name:val("name"),email:mail,school:val("school"),course:val("course"),year:val("year"),cls:val("cls"),tele:at(val("tele")),ig:at(val("ig")),pin:scramble(mail+val("pin"))});
-    mem.session=mail;save();return go("/quiz");
+    mem.users[mail]=blank({name:val("name"),email:mail,school:val("school"),course:val("course"),year:val("year"),cls:val("cls"),tele:at(val("tele")),pin:scramble(mail+val("pin"))});
+    mem.session=mail;save();return go("/avatar");
   }
   if(id==="signin"){
     if(mailBad){setErr("email","Enter your NP email, ending in @connect.np.edu.sg.");return $("#f-email").focus()}
     const u=mem.users[mail];
     if(!u||!u.pin||u.pin!==scramble(mail+val("pin"))){$("#e-form").textContent="That email and PIN don't match a profile in this browser.";return $("#f-pin").focus()}
-    mem.session=mail;save();return go(done(u)?"/challenges":"/quiz");
+    mem.session=mail;save();return go(done(u)?"/home":"/quiz");
   }
   if(id==="pair"){const u=me(),n=$("#pairname").value.trim();u.pair=n||"You two";$("#pairname").value=u.pair;save();$("#pairok").textContent="Saved. You're now "+u.pair+" on the leaderboard.";return}
-  if(id==="code"){
-    const u=me(),c=$("#codein").value.trim(),a=ACTS.find(x=>x.code===c);
-    if(!a){$("#e-code").textContent="That code isn't right. Check it with your facilitator.";return $("#codein").focus()}
-    if(u.done.includes(a.id)){$("#e-code").textContent="You've already added the points for "+a.name.toLowerCase()+".";return}
-    u.done.push(a.id);save();flash=a.pts+" points added for the "+a.name.toLowerCase()+".";render();
+  if(id==="tele"){const u=me(),v=val("tele");if(!TELE.test(v)){setErr("tele",TELE_MSG);$("#teleok").textContent="";return $("#f-tele").focus()}u.tele=at(v);$("#f-tele").value=u.tele;save();$("#teleok").textContent="Saved.";return}
+  if(e.target.classList.contains("codeform")){
+    const u=me(),a=ACTS.find(x=>x.id===e.target.dataset.id),i=e.target.querySelector("input");
+    if(i.value.trim()!==a.code){e.target.querySelector(".err").textContent="That code isn't right. Check it with your facilitator.";return i.focus()}
+    u.done.push(a.id);save();flash={id:a.id,text:"Nice work, you two."};stay(a.id);
   }
 });
+document.addEventListener("change",e=>{if(e.target.id==="wk"){me().week=+e.target.value;save();render()}});
 addEventListener("hashchange",render);
 render();
 </script>
